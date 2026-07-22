@@ -22,18 +22,18 @@ cover and must fail for the expected reason before production work begins.
 
 **Purpose**: Establish reproducible Next.js 16 development, quality, and deployment foundations.
 
-- [ ] T001 Pin the supported Node.js and package-manager versions and add lint, typecheck, test, build, database, worker, and validation scripts in `package.json`
-- [ ] T002 Install and configure Prisma, PostgreSQL driver, Zod, React Hook Form, shadcn/ui utilities, `next-auth`, `@auth/prisma-adapter`, Paystack, Cloudinary, logging, testing, accessibility, and chart dependencies in `package.json`
-- [ ] T003 Configure strict TypeScript aliases and generated Next.js route types in `tsconfig.json`
-- [ ] T004 Configure Next.js 16 Cache Components, standalone output, strict media `remotePatterns`, safe redirects, and production settings in `next.config.ts`
-- [ ] T005 [P] Configure Tailwind CSS 4 theme integration and global layer ordering in `src/app/globals.css`
-- [ ] T006 [P] Configure ESLint rules for server/client boundaries, accessibility, promises, imports, and test files in `eslint.config.mjs`
-- [ ] T007 [P] Configure Vitest workspaces, Testing Library, axe matchers, and coverage thresholds in `vitest.config.ts` and `tests/setup.ts`
-- [ ] T008 [P] Configure Playwright projects for Chromium, Firefox, WebKit, mobile viewports, traces, and accessibility evidence in `playwright.config.ts`
-- [ ] T009 Create typed environment parsing that separates server secrets from intentional public values in `src/server/env.ts` and `.env.example`
-- [ ] T010 [P] Create production-safe structured logging, request IDs, PII redaction, and error reporting adapters in `src/server/observability/logger.ts` and `src/server/observability/instrumentation.ts`
-- [ ] T011 [P] Add liveness/readiness Route Handlers with safe dependency output in `src/app/api/health/live/route.ts` and `src/app/api/health/ready/route.ts`
-- [ ] T012 Configure CI jobs for install, lint, typecheck, unit/integration/E2E, accessibility, security, migration, and production-build gates in `.github/workflows/ci.yml`
+- [X] T001 Pin the supported Node.js and package-manager versions and add lint, typecheck, test, build, database, worker, and validation scripts in `package.json`
+- [X] T002 Install and configure Prisma, PostgreSQL driver, Zod, React Hook Form, shadcn/ui utilities, `next-auth`, `@auth/prisma-adapter`, Paystack, Cloudinary, logging, testing, accessibility, and chart dependencies in `package.json`
+- [X] T003 Configure strict TypeScript aliases and generated Next.js route types in `tsconfig.json`
+- [X] T004 Configure Next.js 16 Cache Components, standalone output, strict media `remotePatterns`, safe redirects, and production settings in `next.config.ts`
+- [X] T005 [P] Configure Tailwind CSS 4 theme integration and global layer ordering in `src/app/globals.css`
+- [X] T006 [P] Configure ESLint rules for server/client boundaries, accessibility, promises, imports, and test files in `eslint.config.mjs`
+- [X] T007 [P] Configure Vitest workspaces, Testing Library, axe matchers, and coverage thresholds in `vitest.config.ts` and `tests/setup.ts`
+- [X] T008 [P] Configure Playwright projects for Chromium, Firefox, WebKit, mobile viewports, traces, and accessibility evidence in `playwright.config.ts`
+- [X] T009 Create typed environment parsing that separates server secrets from intentional public values in `src/server/env.ts` and `.env.example`
+- [X] T010 [P] Create production-safe structured logging, request IDs, PII redaction, and error reporting adapters in `src/server/observability/logger.ts` and `src/server/observability/instrumentation.ts`
+- [X] T011 [P] Add liveness/readiness Route Handlers with safe dependency output in `src/app/api/health/live/route.ts` and `src/app/api/health/ready/route.ts`
+- [X] T012 Configure CI jobs for install, lint, typecheck, unit/integration/E2E, accessibility, security, migration, and production-build gates in `.github/workflows/ci.yml`
 
 ---
 
