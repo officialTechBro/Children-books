@@ -4,7 +4,9 @@ import { existsSync } from "node:fs";
 const schemaPath = "prisma/schema.prisma";
 
 if (!existsSync(schemaPath)) {
-  console.info(`Skipping Prisma ${process.argv.slice(2).join(" ")}: ${schemaPath} is introduced in the database phase.`);
+  console.info(
+    `Skipping Prisma ${process.argv.slice(2).join(" ")}: ${schemaPath} is introduced in the database phase.`,
+  );
   process.exit(0);
 }
 

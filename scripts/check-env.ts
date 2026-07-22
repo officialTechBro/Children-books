@@ -10,7 +10,10 @@ const environmentSchema = z.object({
 const result = environmentSchema.safeParse(process.env);
 
 if (!result.success) {
-  console.error("Environment validation failed:", result.error.issues.map((issue) => issue.path.join(".")).join(", "));
+  console.error(
+    "Environment validation failed:",
+    result.error.issues.map((issue) => issue.path.join(".")).join(", "),
+  );
   process.exitCode = 1;
 } else {
   console.info(`Environment validation passed for ${result.data.NODE_ENV}.`);

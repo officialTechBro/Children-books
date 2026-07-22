@@ -44,7 +44,8 @@ const eslintConfig = defineConfig([
           patterns: [
             {
               group: ["@/server/**", "@/modules/**/repository"],
-              message: "Client modules must consume serializable DTOs or Server Actions, not server-only code.",
+              message:
+                "Client modules must consume serializable DTOs or Server Actions, not server-only code.",
             },
           ],
         },

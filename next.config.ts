@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
   reactStrictMode: true,
+  async redirects() {
+    return process.env.NODE_ENV === "production"
+      ? [{ source: "/dev/components", destination: "/404", permanent: false }]
+      : [];
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 14_400,

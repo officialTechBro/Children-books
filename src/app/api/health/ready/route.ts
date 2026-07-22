@@ -9,7 +9,10 @@ export function GET(request: Request): NextResponse {
   const ready = environment.ready;
 
   if (!ready) {
-    logger.warn({ ...context, missingConfigurationCount: environment.missingCount }, "Readiness check failed");
+    logger.warn(
+      { ...context, missingConfigurationCount: environment.missingCount },
+      "Readiness check failed",
+    );
   }
 
   return NextResponse.json(

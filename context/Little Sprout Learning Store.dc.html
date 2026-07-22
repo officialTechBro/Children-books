@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #1E293B; background: #FAFBFC; -webkit-font-smoothing: antialiased; }
+  a { color: #4F7DF3; text-decoration: none; }
+  a:hover { color: #3a63cc; }
+  button { font-family: inherit; cursor: pointer; }
+  ::selection { background: #FFD54A; }
+  @keyframes floaty { 0%,100% { transform: translateY(0) rotate(var(--r,0deg)); } 50% { transform: translateY(-14px) rotate(var(--r,0deg)); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</helmet>
+
+<div style="min-height: 100vh;">
+
+  <!-- Announcement Bar -->
+  <div style="background: linear-gradient(90deg, #4F7DF3, #6b8ef5); color: #fff; font-size: 13px; font-weight: 600; letter-spacing: 0.2px;">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 9px 24px; display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap;">
+      <span style="display: inline-flex; align-items: center; gap: 7px;">🚚 Free shipping over $40</span>
+      <span style="opacity: 0.4;">•</span>
+      <span style="display: inline-flex; align-items: center; gap: 7px;">✓ Teacher approved</span>
+      <span style="opacity: 0.4;">•</span>
+      <span style="display: inline-flex; align-items: center; gap: 7px;">🛡 Safe, non-toxic materials</span>
+    </div>
+  </div>
+
+  <!-- Sticky Nav -->
+  <header style="position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.82); backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); border-bottom: 1px solid #eef1f5;">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 32px;">
+      <button onClick="{{ goHome }}" style="display: flex; align-items: center; gap: 10px; background: none; border: none; padding: 0;">
+        <span style="width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #4F7DF3, #8ED8A8); display: flex; align-items: center; justify-content: center; font-size: 20px;">🌱</span>
+        <span style="font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: #1E293B;">Little Sprout</span>
+      </button>
+      <nav style="display: flex; align-items: center; gap: 26px; margin-left: 8px;">
+        <button onClick="{{ goHome }}" style="background: none; border: none; font-size: 15px; font-weight: 600; color: #475569; padding: 4px 0;">Home</button>
+        <button onClick="{{ goShop }}" style="background: none; border: none; font-size: 15px; font-weight: 600; color: #475569; padding: 4px 0;">Shop</button>
+        <button onClick="{{ goShop }}" style="background: none; border: none; font-size: 15px; font-weight: 600; color: #475569; padding: 4px 0;">Books</button>
+        <button onClick="{{ goShop }}" style="background: none; border: none; font-size: 15px; font-weight: 600; color: #475569; padding: 4px 0;">Educational Toys</button>
+        <button onClick="{{ goShop }}" style="background: none; border: none; font-size: 15px; font-weight: 600; color: #475569; padding: 4px 0;">Age Groups</button>
+        <button onClick="{{ goHome }}" style="background: none; border: none; font-size: 15px; font-weight: 600; color: #475569; padding: 4px 0;">About</button>
+      </nav>
+      <div style="margin-left: auto; display: flex; align-items: center; gap: 8px;">
+        <div style="display: flex; align-items: center; gap: 8px; background: #f1f4f8; border-radius: 999px; padding: 9px 14px; width: 200px;">
+          <span style="font-size: 15px; opacity: 0.5;">🔍</span>
+          <input placeholder="Search products…" style="background: none; border: none; outline: none; font-family: inherit; font-size: 14px; width: 100%; color: #1E293B;" />
+        </div>
+        <button style="width: 42px; height: 42px; border-radius: 12px; border: 1px solid #eef1f5; background: #fff; font-size: 17px; display: flex; align-items: center; justify-content: center;">♡</button>
+        <button onClick="{{ goCart }}" style="position: relative; display: flex; align-items: center; gap: 8px; border: none; background: #1E293B; color: #fff; border-radius: 12px; padding: 0 16px; height: 42px; font-weight: 700; font-size: 14px;">
+          🛒 Cart
+          <span style="min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: #FF7A59; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center;">{{ cartCount }}</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HOME ============ -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <main>
+    <!-- Hero -->
+    <section style="position: relative; overflow: hidden; background: radial-gradient(1200px 600px at 80% -10%, #eaf0ff 0%, #FAFBFC 55%);">
+      <div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 84px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center;">
+        <div style="position: relative; z-index: 2;">
+          <span style="display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #eef1f5; box-shadow: 0 4px 14px rgba(30,41,59,0.05); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 700; color: #4F7DF3;">⭐ Loved by 40,000+ families</span>
+          <h1 style="font-size: 60px; line-height: 1.04; font-weight: 800; letter-spacing: -0.03em; margin: 22px 0 0; text-wrap: balance;">Learning Through<br><span style="color: #4F7DF3;">Play</span> Starts Here</h1>
+          <p style="font-size: 19px; line-height: 1.6; color: #64748b; margin: 22px 0 0; max-width: 480px;">Carefully selected educational books, Montessori toys, puzzles, flash cards and STEM tools that inspire curiosity and help children grow.</p>
+          <div style="display: flex; gap: 14px; margin-top: 34px; flex-wrap: wrap;">
+            <button onClick="{{ goShop }}" style="border: none; background: #4F7DF3; color: #fff; font-weight: 700; font-size: 16px; padding: 16px 30px; border-radius: 14px; box-shadow: 0 10px 24px rgba(79,125,243,0.32);">Shop Now →</button>
+            <button onClick="{{ goShop }}" style="border: 1px solid #dbe2ec; background: #fff; color: #1E293B; font-weight: 700; font-size: 16px; padding: 16px 28px; border-radius: 14px;">Explore Categories</button>
+          </div>
+          <div style="display: flex; gap: 30px; margin-top: 40px;">
+            <div><div style="font-size: 26px; font-weight: 800;">500+</div><div style="font-size: 13px; color: #94a3b8; font-weight: 600;">Products</div></div>
+            <div><div style="font-size: 26px; font-weight: 800;">4.9★</div><div style="font-size: 13px; color: #94a3b8; font-weight: 600;">Avg rating</div></div>
+            <div><div style="font-size: 26px; font-weight: 800;">100%</div><div style="font-size: 13px; color: #94a3b8; font-weight: 600;">Non-toxic</div></div>
+          </div>
+        </div>
+        <div style="position: relative; height: 480px;">
+          <div style="position: absolute; inset: 0; border-radius: 28px; overflow: hidden; background: linear-gradient(135deg, #4F7DF3, #8ED8A8); box-shadow: 0 30px 60px rgba(30,41,59,0.18);">
+            <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=80" alt="Child learning through play" style="width: 100%; height: 100%; object-fit: cover;" />
+          </div>
+          <div style="--r: -8deg; position: absolute; top: -18px; left: -26px; background: #fff; border-radius: 18px; padding: 14px 18px; box-shadow: 0 16px 34px rgba(30,41,59,0.14); animation: floaty 5s ease-in-out infinite; z-index: 3;">
+            <div style="font-size: 26px;">📚</div>
+          </div>
+          <div style="--r: 10deg; position: absolute; bottom: 28px; left: -34px; background: #FFD54A; border-radius: 18px; padding: 16px 18px; box-shadow: 0 16px 34px rgba(30,41,59,0.14); animation: floaty 6.5s ease-in-out infinite; z-index: 3; font-weight: 800; font-size: 22px; color: #1E293B;">A B C</div>
+          <div style="--r: 6deg; position: absolute; top: 40px; right: -28px; background: #FF7A59; color: #fff; border-radius: 18px; padding: 14px 18px; box-shadow: 0 16px 34px rgba(30,41,59,0.14); animation: floaty 5.6s ease-in-out infinite; z-index: 3; font-weight: 800; font-size: 22px;">1 2 3</div>
+          <div style="--r: -12deg; position: absolute; bottom: -14px; right: 40px; background: #fff; border-radius: 18px; padding: 12px 16px; box-shadow: 0 16px 34px rgba(30,41,59,0.14); animation: floaty 7s ease-in-out infinite; z-index: 3; font-size: 26px;">🧩</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop by Category -->
+    <section style="max-width: 1240px; margin: 0 auto; padding: 76px 24px 20px;">
+      <div style="text-align: center; margin-bottom: 40px;">
+        <h2 style="font-size: 38px; font-weight: 800; letter-spacing: -0.02em; margin: 0;">Shop by Category</h2>
+        <p style="color: #64748b; font-size: 17px; margin: 12px 0 0;">Find exactly what sparks their curiosity</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;">
+        <sc-for list="{{ categories }}" as="cat" hint-placeholder-count="10">
+          <button onClick="{{ cat.onClick }}" style="background: #fff; border: 1px solid #eef1f5; border-radius: 20px; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; transition: transform 0.18s, box-shadow 0.18s;" style-hover="transform: translateY(-6px); box-shadow: 0 18px 34px rgba(30,41,59,0.10);">
+            <span style="width: 62px; height: 62px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 30px; background: {{ cat.bg }};">{{ cat.icon }}</span>
+            <span style="font-size: 15px; font-weight: 700; color: #1E293B;">{{ cat.name }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- Shop by Age -->
+    <section style="max-width: 1240px; margin: 0 auto; padding: 76px 24px 20px;">
+      <div style="text-align: center; margin-bottom: 40px;">
+        <h2 style="font-size: 38px; font-weight: 800; letter-spacing: -0.02em; margin: 0;">Shop by Age</h2>
+        <p style="color: #64748b; font-size: 17px; margin: 12px 0 0;">The right challenge for every stage</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+        <sc-for list="{{ ages }}" as="ageItem" hint-placeholder-count="4">
+          <button onClick="{{ ageItem.onClick }}" style="position: relative; border: none; padding: 0; border-radius: 22px; overflow: hidden; height: 300px; text-align: left; box-shadow: 0 10px 28px rgba(30,41,59,0.08); transition: transform 0.18s;" style-hover="transform: translateY(-6px);">
+            <div style="position: absolute; inset: 0; background: {{ ageItem.bg }};"></div>
+            <img src="{{ ageItem.img }}" alt="{{ ageItem.label }}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.92;" />
+            <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,23,42,0) 40%, rgba(15,23,42,0.72) 100%);"></div>
+            <div style="position: absolute; left: 20px; bottom: 18px; right: 20px; color: #fff;">
+              <div style="font-size: 24px; font-weight: 800;">{{ ageItem.label }}</div>
+              <div style="font-size: 14px; opacity: 0.9; font-weight: 600;">{{ ageItem.sub }}</div>
+              <span style="display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; background: rgba(255,255,255,0.95); color: #1E293B; font-size: 13px; font-weight: 700; padding: 7px 13px; border-radius: 999px;">Shop now →</span>
+            </div>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section style="max-width: 1240px; margin: 0 auto; padding: 76px 24px 20px;">
+      <div style="display: flex; align-items: end; justify-content: space-between; margin-bottom: 36px;">
+        <div>
+          <h2 style="font-size: 38px; font-weight: 800; letter-spacing: -0.02em; margin: 0;">Best Sellers</h2>
+          <p style="color: #64748b; font-size: 17px; margin: 12px 0 0;">Family favorites, teacher approved</p>
+        </div>
+        <button onClick="{{ goShop }}" style="border: 1px solid #dbe2ec; background: #fff; font-weight: 700; font-size: 15px; padding: 12px 20px; border-radius: 12px; color: #1E293B;">View all →</button>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;">
+        <sc-for list="{{ bestSellers }}" as="p" hint-placeholder-count="4">
+          <div style="background: #fff; border: 1px solid #eef1f5; border-radius: 22px; overflow: hidden; transition: transform 0.18s, box-shadow 0.18s;" style-hover="transform: translateY(-6px); box-shadow: 0 20px 40px rgba(30,41,59,0.10);">
+            <div style="position: relative; height: 210px; background: {{ p.bg }};">
+              <sc-if value="{{ p.img }}" hint-placeholder-val="x"><img src="{{ p.img }}" alt="{{ p.name }}" style="width: 100%; height: 100%; object-fit: cover; cursor: pointer;" onClick="{{ p.onView }}" /></sc-if>
+              <sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ false }}"><div onClick="{{ p.onView }}" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; cursor: pointer;"><span style="font-family: 'Courier New', monospace; font-size: 11px; color: #1E293B; opacity: 0.5; line-height: 1.5; white-space: pre-line;">{{ p.caption }}</span></div></sc-if>
+              <sc-if value="{{ p.tag }}" hint-placeholder-val="new"><span style="position: absolute; top: 12px; left: 12px; background: #FF7A59; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; padding: 5px 10px; border-radius: 999px; text-transform: uppercase;">{{ p.tag }}</span></sc-if>
+              <button onClick="{{ p.onWishlist }}" style="position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 999px; border: none; background: rgba(255,255,255,0.92); font-size: 16px; display: flex; align-items: center; justify-content: center;">{{ p.heart }}</button>
+            </div>
+            <div style="padding: 16px 16px 18px;">
+              <div style="font-size: 12px; color: #94a3b8; font-weight: 700;">{{ p.rateLine }}</div>
+              <div style="font-size: 16px; font-weight: 700; margin: 6px 0 4px; cursor: pointer;" onClick="{{ p.onView }}">{{ p.name }}</div>
+              <div style="font-size: 13px; color: #64748b; line-height: 1.4; min-height: 36px;">{{ p.benefit }}</div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 12px;">
+                <div style="font-size: 19px; font-weight: 800;">{{ p.priceLabel }}</div>
+                <button onClick="{{ p.onAdd }}" style="border: none; background: #4F7DF3; color: #fff; font-weight: 700; font-size: 13px; padding: 10px 15px; border-radius: 11px;">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- Why Parents Love Us -->
+    <section style="background: #fff; border-top: 1px solid #eef1f5; border-bottom: 1px solid #eef1f5; margin-top: 76px;">
+      <div style="max-width: 1240px; margin: 0 auto; padding: 68px 24px;">
+        <div style="text-align: center; margin-bottom: 44px;">
+          <h2 style="font-size: 38px; font-weight: 800; letter-spacing: -0.02em; margin: 0;">Why Parents Love Us</h2>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;">
+          <sc-for list="{{ features }}" as="f" hint-placeholder-count="4">
+            <div style="text-align: center; padding: 12px;">
+              <div style="width: 68px; height: 68px; margin: 0 auto; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 32px; background: {{ f.bg }};">{{ f.icon }}</div>
+              <div style="font-size: 18px; font-weight: 800; margin: 18px 0 8px;">{{ f.title }}</div>
+              <div style="font-size: 14px; color: #64748b; line-height: 1.55;">{{ f.desc }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learning Benefits -->
+    <section style="max-width: 1240px; margin: 0 auto; padding: 76px 24px 20px;">
+      <div style="display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center;">
+        <div style="position: relative; height: 420px; border-radius: 24px; overflow: hidden; background: linear-gradient(135deg, #FFD54A, #FF7A59); box-shadow: 0 24px 50px rgba(30,41,59,0.14);">
+          <img src="https://images.unsplash.com/photo-1587616211892-f743fcca64f9?auto=format&fit=crop&w=900&q=80" alt="Children learning" style="width: 100%; height: 100%; object-fit: cover;" />
+        </div>
+        <div>
+          <h2 style="font-size: 38px; font-weight: 800; letter-spacing: -0.02em; margin: 0;">Skills That Grow With Them</h2>
+          <p style="color: #64748b; font-size: 17px; margin: 14px 0 26px; line-height: 1.6;">Every product is chosen to build real developmental skills through joyful, hands-on play.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <sc-for list="{{ benefits }}" as="b" hint-placeholder-count="8">
+              <span style="display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #eef1f5; border-radius: 999px; padding: 11px 18px; font-size: 15px; font-weight: 700;"><span style="font-size: 17px;">{{ b.icon }}</span>{{ b.label }}</span>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured (alternating) -->
+    <section style="max-width: 1240px; margin: 0 auto; padding: 76px 24px 20px;">
+      <sc-for list="{{ featured }}" as="fe" hint-placeholder-count="2">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-bottom: 40px; background: {{ fe.panelBg }}; border-radius: 28px; padding: 40px; border: 1px solid #eef1f5;">
+          <div style="order: {{ fe.textOrder }};">
+            <span style="display: inline-block; background: #fff; border: 1px solid #eef1f5; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 700; color: #FF7A59;">{{ fe.kicker }}</span>
+            <h3 style="font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin: 16px 0 12px;">{{ fe.title }}</h3>
+            <p style="color: #475569; font-size: 16px; line-height: 1.6; margin: 0 0 22px;">{{ fe.desc }}</p>
+            <button onClick="{{ fe.onView }}" style="border: none; background: #1E293B; color: #fff; font-weight: 700; font-size: 15px; padding: 14px 24px; border-radius: 13px;">Shop the collection →</button>
+          </div>
+          <div style="order: {{ fe.imgOrder }}; position: relative; height: 320px; border-radius: 20px; overflow: hidden; background: linear-gradient(135deg, #eaf0ff, #e9f8ef);">
+            <sc-if value="{{ fe.img }}" hint-placeholder-val="x"><img src="{{ fe.img }}" alt="{{ fe.title }}" style="width: 100%; height: 100%; object-fit: cover;" /></sc-if>
+            <sc-if value="{{ fe.noImg }}" hint-placeholder-val="{{ false }}"><div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px;"><span style="font-family: 'Courier New', monospace; font-size: 12px; color: #1E293B; opacity: 0.5; line-height: 1.6; white-space: pre-line;">{{ fe.caption }}</span></div></sc-if>
+          </div>
+        </div>
+      </sc-for>
+    </section>
+
+    <!-- Testimonials -->
+    <section style="max-width: 1240px; margin: 0 auto; padding: 76px 24px 20px;">
+      <div style="text-align: center; margin-bottom: 44px;">
+        <h2 style="font-size: 38px; font-weight: 800; letter-spacing: -0.02em; margin: 0;">Loved by Families & Teachers</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;">
+        <sc-for list="{{ testimonials }}" as="t" hint-placeholder-count="3">
+          <div style="background: #fff; border: 1px solid #eef1f5; border-radius: 22px; padding: 28px; box-shadow: 0 10px 28px rgba(30,41,59,0.05);">
+            <div style="color: #FFB800; font-size: 16px; letter-spacing: 2px;">{{ t.stars }}</div>
+            <p style="font-size: 16px; line-height: 1.6; color: #334155; margin: 16px 0 22px;">“{{ t.quote }}”</p>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <img src="{{ t.img }}" alt="{{ t.name }}" style="width: 46px; height: 46px; border-radius: 999px; object-fit: cover; background: #eaf0ff;" />
+              <div>
+                <div style="font-size: 15px; font-weight: 800;">{{ t.name }}</div>
+                <div style="font-size: 13px; color: #94a3b8; font-weight: 600;">{{ t.role }}</div>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section style="max-width: 1240px; margin: 0 auto; padding: 76px 24px;">
+      <div style="border-radius: 28px; overflow: hidden; background: linear-gradient(135deg, #4F7DF3, #6b8ef5); padding: 56px 48px; text-align: center; position: relative;">
+        <div style="position: absolute; top: -30px; right: 40px; font-size: 60px; opacity: 0.25;">✏️</div>
+        <div style="position: absolute; bottom: -20px; left: 50px; font-size: 54px; opacity: 0.25;">🎨</div>
+        <h2 style="color: #fff; font-size: 36px; font-weight: 800; letter-spacing: -0.02em; margin: 0;">Join Our Learning Community</h2>
+        <p style="color: rgba(255,255,255,0.9); font-size: 17px; margin: 14px auto 28px; max-width: 520px; line-height: 1.6;">Weekly parenting tips, activity ideas and exclusive offers — straight to your inbox.</p>
+        <div style="display: flex; gap: 10px; max-width: 480px; margin: 0 auto;">
+          <input placeholder="you@email.com" style="flex: 1; border: none; border-radius: 13px; padding: 15px 18px; font-family: inherit; font-size: 15px; outline: none;" />
+          <button style="border: none; background: #1E293B; color: #fff; font-weight: 700; font-size: 15px; padding: 15px 26px; border-radius: 13px;">Subscribe</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ============ SHOP ============ -->
+  <sc-if value="{{ isShop }}" hint-placeholder-val="{{ false }}">
+  <main style="max-width: 1240px; margin: 0 auto; padding: 44px 24px 20px;">
+    <div style="font-size: 13px; color: #94a3b8; font-weight: 600; margin-bottom: 10px;"><span onClick="{{ goHome }}" style="cursor: pointer;">Home</span> / Shop</div>
+    <h1 style="font-size: 40px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px;">{{ shopTitle }}</h1>
+    <p style="color: #64748b; font-size: 16px; margin: 0 0 28px;">{{ shopCount }} products</p>
+
+    <div style="display: grid; grid-template-columns: 250px 1fr; gap: 34px; align-items: start;">
+      <aside style="position: sticky; top: 100px; background: #fff; border: 1px solid #eef1f5; border-radius: 20px; padding: 22px;">
+        <div style="font-size: 15px; font-weight: 800; margin-bottom: 14px;">Categories</div>
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <sc-for list="{{ filterChips }}" as="c" hint-placeholder-count="8">
+            <button onClick="{{ c.onClick }}" style="text-align: left; border: none; background: {{ c.activeBg }}; color: {{ c.activeColor }}; font-weight: 600; font-size: 14px; padding: 10px 12px; border-radius: 10px;">{{ c.name }}</button>
+          </sc-for>
+        </div>
+      </aside>
+
+      <div>
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <sc-for list="{{ ageChips }}" as="a" hint-placeholder-count="4">
+              <button onClick="{{ a.onClick }}" style="border: 1px solid #e2e8f0; background: {{ a.activeBg }}; color: {{ a.activeColor }}; font-size: 13px; font-weight: 700; padding: 8px 14px; border-radius: 999px;">{{ a.label }}</button>
+            </sc-for>
+          </div>
+          <select onChange="{{ onSort }}" style="border: 1px solid #e2e8f0; border-radius: 11px; padding: 10px 14px; font-family: inherit; font-size: 14px; font-weight: 600; background: #fff; color: #1E293B;">
+            <option value="featured">Sort: Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+          </select>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;">
+          <sc-for list="{{ shopProducts }}" as="p" hint-placeholder-count="9">
+            <div style="background: #fff; border: 1px solid #eef1f5; border-radius: 22px; overflow: hidden; transition: transform 0.18s, box-shadow 0.18s;" style-hover="transform: translateY(-6px); box-shadow: 0 20px 40px rgba(30,41,59,0.10);">
+              <div style="position: relative; height: 210px; background: {{ p.bg }};">
+                <sc-if value="{{ p.img }}" hint-placeholder-val="x"><img src="{{ p.img }}" alt="{{ p.name }}" style="width: 100%; height: 100%; object-fit: cover; cursor: pointer;" onClick="{{ p.onView }}" /></sc-if>
+              <sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ false }}"><div onClick="{{ p.onView }}" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; cursor: pointer;"><span style="font-family: 'Courier New', monospace; font-size: 11px; color: #1E293B; opacity: 0.5; line-height: 1.5; white-space: pre-line;">{{ p.caption }}</span></div></sc-if>
+                <sc-if value="{{ p.tag }}" hint-placeholder-val="new"><span style="position: absolute; top: 12px; left: 12px; background: #FF7A59; color: #fff; font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 999px; text-transform: uppercase;">{{ p.tag }}</span></sc-if>
+                <button onClick="{{ p.onWishlist }}" style="position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 999px; border: none; background: rgba(255,255,255,0.92); font-size: 16px;">{{ p.heart }}</button>
+              </div>
+              <div style="padding: 16px 16px 18px;">
+                <div style="font-size: 12px; color: #94a3b8; font-weight: 700;">{{ p.rateLine }}</div>
+                <div style="font-size: 16px; font-weight: 700; margin: 6px 0 4px; cursor: pointer;" onClick="{{ p.onView }}">{{ p.name }}</div>
+                <div style="font-size: 13px; color: #64748b; line-height: 1.4; min-height: 36px;">{{ p.benefit }}</div>
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 12px;">
+                  <div style="font-size: 19px; font-weight: 800;">{{ p.priceLabel }}</div>
+                  <button onClick="{{ p.onAdd }}" style="border: none; background: #4F7DF3; color: #fff; font-weight: 700; font-size: 13px; padding: 10px 15px; border-radius: 11px;">Add</button>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </main>
+  </sc-if>
+
+  <!-- ============ PRODUCT ============ -->
+  <sc-if value="{{ isProduct }}" hint-placeholder-val="{{ false }}">
+  <main style="max-width: 1240px; margin: 0 auto; padding: 44px 24px 20px;">
+    <div style="font-size: 13px; color: #94a3b8; font-weight: 600; margin-bottom: 20px;"><span onClick="{{ goHome }}" style="cursor: pointer;">Home</span> / <span onClick="{{ goShop }}" style="cursor: pointer;">Shop</span> / {{ product.name }}</div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 52px;">
+      <div>
+        <div style="position: relative; height: 460px; border-radius: 24px; overflow: hidden; background: {{ product.bg }}; box-shadow: 0 20px 44px rgba(30,41,59,0.10);">
+          <sc-if value="{{ product.img }}" hint-placeholder-val="x"><img src="{{ product.img }}" alt="{{ product.name }}" style="width: 100%; height: 100%; object-fit: cover;" /></sc-if>
+          <sc-if value="{{ product.noImg }}" hint-placeholder-val="{{ false }}"><div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px;"><span style="font-family: 'Courier New', monospace; font-size: 13px; color: #1E293B; opacity: 0.5; line-height: 1.6; white-space: pre-line;">{{ product.caption }}</span></div></sc-if>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px;">
+          <sc-for list="{{ product.gallery }}" as="g" hint-placeholder-count="4">
+            <div style="height: 84px; border-radius: 14px; overflow: hidden; background: {{ g.bg }}; border: 1px solid #eef1f5;">
+              <sc-if value="{{ g.img }}" hint-placeholder-val="x"><img src="{{ g.img }}" alt="thumb" style="width: 100%; height: 100%; object-fit: cover;" /></sc-if>
+              <sc-if value="{{ g.noImg }}" hint-placeholder-val="{{ false }}"><div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;"><span style="font-family: 'Courier New', monospace; font-size: 9px; color: #1E293B; opacity: 0.5;">photo</span></div></sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div>
+        <span style="display: inline-block; background: #eaf0ff; color: #4F7DF3; font-size: 13px; font-weight: 700; padding: 6px 13px; border-radius: 999px;">{{ product.category }}</span>
+        <h1 style="font-size: 36px; font-weight: 800; letter-spacing: -0.02em; margin: 16px 0 10px;">{{ product.name }}</h1>
+        <div style="font-size: 14px; color: #94a3b8; font-weight: 700;">{{ product.rateLine }}</div>
+        <div style="display: flex; align-items: baseline; gap: 12px; margin: 18px 0;">
+          <div style="font-size: 34px; font-weight: 800;">{{ product.priceLabel }}</div>
+          <sc-if value="{{ product.oldLabel }}" hint-placeholder-val="x"><div style="font-size: 18px; color: #94a3b8; text-decoration: line-through;">{{ product.oldLabel }}</div></sc-if>
+        </div>
+        <p style="font-size: 16px; line-height: 1.65; color: #475569; margin: 0 0 22px;">{{ product.desc }}</p>
+        <div style="background: #f8fafc; border: 1px solid #eef1f5; border-radius: 16px; padding: 18px 20px; margin-bottom: 24px;">
+          <div style="font-size: 14px; font-weight: 800; margin-bottom: 10px;">Why kids love it</div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <sc-for list="{{ product.bullets }}" as="bl" hint-placeholder-count="3">
+              <div style="display: flex; gap: 10px; font-size: 14px; color: #334155;"><span style="color: #8ED8A8; font-weight: 800;">✓</span>{{ bl }}</div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
+          <div style="display: flex; align-items: center; gap: 4px; border: 1px solid #e2e8f0; border-radius: 12px; padding: 4px;">
+            <button onClick="{{ decQty }}" style="width: 38px; height: 38px; border: none; background: #f1f4f8; border-radius: 9px; font-size: 20px; font-weight: 700;">−</button>
+            <span style="width: 40px; text-align: center; font-weight: 800; font-size: 16px;">{{ qty }}</span>
+            <button onClick="{{ incQty }}" style="width: 38px; height: 38px; border: none; background: #f1f4f8; border-radius: 9px; font-size: 20px; font-weight: 700;">+</button>
+          </div>
+          <button onClick="{{ addProductToCart }}" style="flex: 1; border: none; background: #4F7DF3; color: #fff; font-weight: 700; font-size: 16px; padding: 15px; border-radius: 13px; box-shadow: 0 10px 24px rgba(79,125,243,0.28);">Add to Cart · {{ product.priceLabel }}</button>
+          <button onClick="{{ product.onWishlist }}" style="width: 52px; height: 52px; border: 1px solid #e2e8f0; background: #fff; border-radius: 13px; font-size: 20px;">{{ product.heart }}</button>
+        </div>
+        <div style="display: flex; gap: 22px; font-size: 13px; color: #64748b; font-weight: 600; margin-top: 8px;">
+          <span>🚚 Free shipping over $40</span><span>↩ 30-day returns</span><span>🛡 Non-toxic</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 70px;">
+      <h2 style="font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 24px;">You may also like</h2>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;">
+        <sc-for list="{{ related }}" as="p" hint-placeholder-count="4">
+          <div style="background: #fff; border: 1px solid #eef1f5; border-radius: 22px; overflow: hidden;" style-hover="box-shadow: 0 20px 40px rgba(30,41,59,0.10);">
+            <div style="position: relative; height: 180px; background: {{ p.bg }};">
+              <sc-if value="{{ p.img }}" hint-placeholder-val="x"><img src="{{ p.img }}" alt="{{ p.name }}" style="width: 100%; height: 100%; object-fit: cover; cursor: pointer;" onClick="{{ p.onView }}" /></sc-if>
+              <sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ false }}"><div onClick="{{ p.onView }}" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; cursor: pointer;"><span style="font-family: 'Courier New', monospace; font-size: 10px; color: #1E293B; opacity: 0.5; line-height: 1.5; white-space: pre-line;">{{ p.caption }}</span></div></sc-if>
+            </div>
+            <div style="padding: 14px;">
+              <div style="font-size: 15px; font-weight: 700; cursor: pointer;" onClick="{{ p.onView }}">{{ p.name }}</div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 10px;"><div style="font-size: 17px; font-weight: 800;">{{ p.priceLabel }}</div><button onClick="{{ p.onAdd }}" style="border: none; background: #eaf0ff; color: #4F7DF3; font-weight: 700; font-size: 13px; padding: 9px 13px; border-radius: 10px;">Add</button></div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </main>
+  </sc-if>
+
+  <!-- ============ CART ============ -->
+  <sc-if value="{{ isCart }}" hint-placeholder-val="{{ false }}">
+  <main style="max-width: 1080px; margin: 0 auto; padding: 44px 24px 40px;">
+    <!-- Step indicator -->
+    <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 36px;">
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="width: 28px; height: 28px; border-radius: 999px; background: {{ s.bg }}; color: {{ s.color }}; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center;">{{ s.num }}</span>
+          <span style="font-size: 14px; font-weight: 700; color: {{ s.textColor }};">{{ s.label }}</span>
+          <sc-if value="{{ s.arrow }}" hint-placeholder-val="{{ false }}"><span style="color: #cbd5e1; margin: 0 4px;">—</span></sc-if>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- Empty -->
+    <sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ false }}">
+      <div style="text-align: center; padding: 80px 20px; background: #fff; border: 1px solid #eef1f5; border-radius: 24px;">
+        <div style="font-size: 56px;">🛒</div>
+        <h2 style="font-size: 26px; font-weight: 800; margin: 16px 0 8px;">Your cart is empty</h2>
+        <p style="color: #64748b; margin: 0 0 24px;">Let's find something wonderful to learn with.</p>
+        <button onClick="{{ goShop }}" style="border: none; background: #4F7DF3; color: #fff; font-weight: 700; font-size: 15px; padding: 14px 28px; border-radius: 13px;">Start shopping</button>
+      </div>
+    </sc-if>
+
+    <!-- Cart with items -->
+    <sc-if value="{{ showCart }}" hint-placeholder-val="{{ false }}">
+      <h1 style="font-size: 34px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 24px;">Your Cart</h1>
+      <div style="display: grid; grid-template-columns: 1fr 340px; gap: 28px; align-items: start;">
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <sc-for list="{{ cart }}" as="i" hint-placeholder-count="2">
+            <div style="display: flex; gap: 16px; background: #fff; border: 1px solid #eef1f5; border-radius: 18px; padding: 16px; align-items: center;">
+              <div style="width: 92px; height: 92px; border-radius: 14px; overflow: hidden; background: {{ i.bg }}; flex-shrink: 0;">
+                <sc-if value="{{ i.img }}" hint-placeholder-val="x"><img src="{{ i.img }}" alt="{{ i.name }}" style="width: 100%; height: 100%; object-fit: cover;" /></sc-if>
+                <sc-if value="{{ i.noImg }}" hint-placeholder-val="{{ false }}"><div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px;"><span style="font-family: 'Courier New', monospace; font-size: 9px; color: #1E293B; opacity: 0.5; line-height: 1.3;">photo</span></div></sc-if>
+              </div>
+              <div style="flex: 1;">
+                <div style="font-size: 16px; font-weight: 700;">{{ i.name }}</div>
+                <div style="font-size: 13px; color: #94a3b8; font-weight: 600;">{{ i.category }}</div>
+                <div style="font-size: 16px; font-weight: 800; margin-top: 6px;">{{ i.priceLabel }}</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 4px; border: 1px solid #e2e8f0; border-radius: 11px; padding: 3px;">
+                <button onClick="{{ i.onDec }}" style="width: 32px; height: 32px; border: none; background: #f1f4f8; border-radius: 8px; font-size: 18px; font-weight: 700;">−</button>
+                <span style="width: 34px; text-align: center; font-weight: 800;">{{ i.qty }}</span>
+                <button onClick="{{ i.onInc }}" style="width: 32px; height: 32px; border: none; background: #f1f4f8; border-radius: 8px; font-size: 18px; font-weight: 700;">+</button>
+              </div>
+              <div style="width: 84px; text-align: right; font-weight: 800; font-size: 16px;">{{ i.lineLabel }}</div>
+              <button onClick="{{ i.onRemove }}" style="border: none; background: none; color: #cbd5e1; font-size: 20px;" style-hover="color: #FF7A59;">✕</button>
+            </div>
+          </sc-for>
+        </div>
+        <div style="position: sticky; top: 100px; background: #fff; border: 1px solid #eef1f5; border-radius: 20px; padding: 24px;">
+          <div style="font-size: 18px; font-weight: 800; margin-bottom: 18px;">Order Summary</div>
+          <div style="display: flex; justify-content: space-between; font-size: 15px; color: #475569; margin-bottom: 10px;"><span>Subtotal</span><span style="font-weight: 700; color: #1E293B;">{{ subtotalLabel }}</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: 15px; color: #475569; margin-bottom: 10px;"><span>Shipping</span><span style="font-weight: 700; color: #8ED8A8;">{{ shipLabel }}</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: 15px; color: #475569; margin-bottom: 16px;"><span>Est. tax</span><span style="font-weight: 700; color: #1E293B;">{{ taxLabel }}</span></div>
+          <div style="border-top: 1px dashed #e2e8f0; padding-top: 16px; display: flex; justify-content: space-between; font-size: 20px; font-weight: 800;"><span>Total</span><span>{{ totalLabel }}</span></div>
+          <button onClick="{{ goCheckout }}" style="width: 100%; border: none; background: #4F7DF3; color: #fff; font-weight: 700; font-size: 16px; padding: 15px; border-radius: 13px; margin-top: 20px; box-shadow: 0 10px 24px rgba(79,125,243,0.28);">Proceed to Checkout →</button>
+          <button onClick="{{ goShop }}" style="width: 100%; border: none; background: none; color: #64748b; font-weight: 700; font-size: 14px; padding: 12px; margin-top: 6px;">Continue shopping</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- Checkout form -->
+    <sc-if value="{{ showCheckout }}" hint-placeholder-val="{{ false }}">
+      <div style="display: grid; grid-template-columns: 1fr 340px; gap: 28px; align-items: start;">
+        <div style="background: #fff; border: 1px solid #eef1f5; border-radius: 20px; padding: 28px;">
+          <h2 style="font-size: 20px; font-weight: 800; margin: 0 0 20px;">Shipping details</h2>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div style="grid-column: span 2;"><label style="font-size: 13px; font-weight: 700; color: #475569;">Full name</label><input placeholder="Jamie Rivera" style="width: 100%; margin-top: 6px; border: 1px solid #e2e8f0; border-radius: 11px; padding: 12px 14px; font-family: inherit; font-size: 14px; outline: none;" /></div>
+            <div style="grid-column: span 2;"><label style="font-size: 13px; font-weight: 700; color: #475569;">Address</label><input placeholder="123 Maple Street" style="width: 100%; margin-top: 6px; border: 1px solid #e2e8f0; border-radius: 11px; padding: 12px 14px; font-family: inherit; font-size: 14px; outline: none;" /></div>
+            <div><label style="font-size: 13px; font-weight: 700; color: #475569;">City</label><input placeholder="Portland" style="width: 100%; margin-top: 6px; border: 1px solid #e2e8f0; border-radius: 11px; padding: 12px 14px; font-family: inherit; font-size: 14px; outline: none;" /></div>
+            <div><label style="font-size: 13px; font-weight: 700; color: #475569;">ZIP</label><input placeholder="97201" style="width: 100%; margin-top: 6px; border: 1px solid #e2e8f0; border-radius: 11px; padding: 12px 14px; font-family: inherit; font-size: 14px; outline: none;" /></div>
+          </div>
+          <h2 style="font-size: 20px; font-weight: 800; margin: 28px 0 20px;">Payment</h2>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div style="grid-column: span 2;"><label style="font-size: 13px; font-weight: 700; color: #475569;">Card number</label><input placeholder="4242 4242 4242 4242" style="width: 100%; margin-top: 6px; border: 1px solid #e2e8f0; border-radius: 11px; padding: 12px 14px; font-family: inherit; font-size: 14px; outline: none;" /></div>
+            <div><label style="font-size: 13px; font-weight: 700; color: #475569;">Expiry</label><input placeholder="12/28" style="width: 100%; margin-top: 6px; border: 1px solid #e2e8f0; border-radius: 11px; padding: 12px 14px; font-family: inherit; font-size: 14px; outline: none;" /></div>
+            <div><label style="font-size: 13px; font-weight: 700; color: #475569;">CVC</label><input placeholder="123" style="width: 100%; margin-top: 6px; border: 1px solid #e2e8f0; border-radius: 11px; padding: 12px 14px; font-family: inherit; font-size: 14px; outline: none;" /></div>
+          </div>
+          <button onClick="{{ backToCart }}" style="border: none; background: none; color: #64748b; font-weight: 700; font-size: 14px; padding: 16px 0 0;">← Back to cart</button>
+        </div>
+        <div style="position: sticky; top: 100px; background: #fff; border: 1px solid #eef1f5; border-radius: 20px; padding: 24px;">
+          <div style="font-size: 18px; font-weight: 800; margin-bottom: 18px;">Order Summary</div>
+          <div style="display: flex; justify-content: space-between; font-size: 15px; color: #475569; margin-bottom: 10px;"><span>Subtotal</span><span style="font-weight: 700; color: #1E293B;">{{ subtotalLabel }}</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: 15px; color: #475569; margin-bottom: 10px;"><span>Shipping</span><span style="font-weight: 700; color: #8ED8A8;">{{ shipLabel }}</span></div>
+          <div style="display: flex; justify-content: space-between; font-size: 15px; color: #475569; margin-bottom: 16px;"><span>Est. tax</span><span style="font-weight: 700; color: #1E293B;">{{ taxLabel }}</span></div>
+          <div style="border-top: 1px dashed #e2e8f0; padding-top: 16px; display: flex; justify-content: space-between; font-size: 20px; font-weight: 800;"><span>Total</span><span>{{ totalLabel }}</span></div>
+          <button onClick="{{ placeOrder }}" style="width: 100%; border: none; background: #FF7A59; color: #fff; font-weight: 700; font-size: 16px; padding: 15px; border-radius: 13px; margin-top: 20px; box-shadow: 0 10px 24px rgba(255,122,89,0.28);">Place Order</button>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- Confirmation -->
+    <sc-if value="{{ showConfirm }}" hint-placeholder-val="{{ false }}">
+      <div style="text-align: center; padding: 70px 20px; background: #fff; border: 1px solid #eef1f5; border-radius: 24px;">
+        <div style="width: 88px; height: 88px; margin: 0 auto; border-radius: 999px; background: #8ED8A8; display: flex; align-items: center; justify-content: center; font-size: 44px;">✓</div>
+        <h2 style="font-size: 30px; font-weight: 800; margin: 22px 0 8px;">Order confirmed!</h2>
+        <p style="color: #64748b; font-size: 16px; margin: 0 0 6px;">Thank you — a confirmation has been sent to your inbox.</p>
+        <p style="color: #94a3b8; font-size: 14px; margin: 0 0 26px;">Order #LS-{{ orderNo }} · arriving in 2–4 business days</p>
+        <button onClick="{{ goHome }}" style="border: none; background: #4F7DF3; color: #fff; font-weight: 700; font-size: 15px; padding: 14px 28px; border-radius: 13px;">Back to home</button>
+      </div>
+    </sc-if>
+  </main>
+  </sc-if>
+
+  <!-- Footer -->
+  <footer style="background: #1E293B; color: #cbd5e1; margin-top: 80px;">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 60px 24px 34px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #4F7DF3, #8ED8A8); display: flex; align-items: center; justify-content: center; font-size: 20px;">🌱</span>
+          <span style="font-size: 20px; font-weight: 800; color: #fff;">Little Sprout</span>
+        </div>
+        <p style="font-size: 14px; line-height: 1.6; margin: 16px 0 18px; max-width: 280px;">Thoughtfully chosen learning tools that grow curious, confident kids.</p>
+        <div style="display: flex; gap: 10px;">
+          <span style="width: 38px; height: 38px; border-radius: 10px; background: #334155; display: flex; align-items: center; justify-content: center; font-size: 16px;">📷</span>
+          <span style="width: 38px; height: 38px; border-radius: 10px; background: #334155; display: flex; align-items: center; justify-content: center; font-size: 16px;">🐦</span>
+          <span style="width: 38px; height: 38px; border-radius: 10px; background: #334155; display: flex; align-items: center; justify-content: center; font-size: 16px;">📘</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size: 14px; font-weight: 800; color: #fff; margin-bottom: 14px;">Shop</div>
+        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;"><span>Books</span><span>Educational Toys</span><span>Montessori</span><span>STEM Kits</span><span>Age Groups</span></div>
+      </div>
+      <div>
+        <div style="font-size: 14px; font-weight: 800; color: #fff; margin-bottom: 14px;">Support</div>
+        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;"><span>FAQs</span><span>Shipping</span><span>Returns</span><span>Contact</span><span>Track order</span></div>
+      </div>
+      <div>
+        <div style="font-size: 14px; font-weight: 800; color: #fff; margin-bottom: 14px;">Company</div>
+        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;"><span>About us</span><span>Teachers</span><span>Wholesale</span><span>Privacy Policy</span><span>Terms</span></div>
+      </div>
+    </div>
+    <div style="border-top: 1px solid #334155;">
+      <div style="max-width: 1240px; margin: 0 auto; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; font-size: 13px; color: #94a3b8;">
+        <span>© 2026 Little Sprout Learning Co. All rights reserved.</span>
+        <div style="display: flex; gap: 8px;">
+          <span style="background: #fff; color: #1E293B; font-weight: 800; font-size: 11px; padding: 5px 9px; border-radius: 6px;">VISA</span>
+          <span style="background: #fff; color: #1E293B; font-weight: 800; font-size: 11px; padding: 5px 9px; border-radius: 6px;">MC</span>
+          <span style="background: #fff; color: #1E293B; font-weight: 800; font-size: 11px; padding: 5px 9px; border-radius: 6px;">AMEX</span>
+          <span style="background: #fff; color: #1E293B; font-weight: 800; font-size: 11px; padding: 5px 9px; border-radius: 6px;">PayPal</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:720}}">
+class Component extends DCLogic {
+  state = { page: 'home', filter: 'All', ageFilter: 'All ages', sort: 'featured', cart: [], wishlist: {}, current: null, qty: 1, checkout: 0, orderNo: 4820 };
+
+  money(n) { return '$' + n.toFixed(2); }
+
+  data() {
+    if (this._d) return this._d;
+    const P = (id, name, price, oldPrice, rating, reviews, benefit, category, age, tag, img, bg) =>
+      ({ id, name, price, oldPrice, rating, reviews, benefit, category, age, tag, img, bg });
+    const u = (s) => 'https://images.unsplash.com/' + s + '?auto=format&fit=crop&w=700&q=80';
+    const products = [
+      P(1,'Wooden Alphabet Puzzle Board', 24.0, 32.0, 4.9, 214, 'Builds letter recognition & fine motor skills', 'Alphabet Learning', '3–5 Years', 'Bestseller', null, '#eaf0ff'),
+      P(2,'My First Story Library (Set of 10)', 38.0, null, 4.8, 512, 'Grows vocabulary & a love of reading', 'Story Books', '3–5 Years', 'Bestseller', null, '#fff7e6'),
+      P(3,'Rainbow Shape Sorter Cube', 19.5, 26.0, 4.7, 178, 'Teaches shapes, colors & problem solving', 'Shapes', '0–2 Years', 'Sale', u('photo-1596461404969-9ae70f2830c1'), '#e9f8ef'),
+      P(4,'STEM Junior Engineer Kit', 44.0, null, 4.9, 96, 'Sparks logic & early engineering thinking', 'STEM Kits', '6–8 Years', 'New', u('photo-1518770660439-4636190af475'), '#eaf0ff'),
+      P(5,'Montessori Practical Life Set', 52.0, 64.0, 5.0, 143, 'Develops independence & focus', 'Montessori', '3–5 Years', 'Sale', u('photo-1544716278-ca5e3f4abd8c'), '#fdeee9'),
+      P(6,'Animal Kingdom Flash Cards', 14.0, null, 4.6, 305, 'Introduces animals, sounds & habitats', 'Flash Cards', '0–2 Years', null, u('photo-1503919545889-aef636e10ad4'), '#fff7e6'),
+      P(7,'Number Counting Bears', 21.0, null, 4.8, 231, 'Hands-on early math & sorting', 'Numbers', '3–5 Years', 'Bestseller', null, '#e9f8ef'),
+      P(8,'World Map Floor Puzzle', 28.0, 35.0, 4.7, 88, 'Geography, teamwork & spatial reasoning', 'Puzzles', '6–8 Years', 'Sale', u('photo-1611996575749-79a3a250f948'), '#eaf0ff'),
+      P(9,'Little Scientist Lab', 39.0, null, 4.9, 67, 'Safe experiments that build curiosity', 'STEM Kits', '9–12 Years', 'New', u('photo-1567168544813-cc03465b4fa8'), '#fdeee9'),
+      P(10,'Bedtime Tales Treasury', 22.0, null, 4.9, 421, 'Calming stories for nightly reading', 'Story Books', '3–5 Years', null, u('photo-1481627834876-b7833e8f5570'), '#fff7e6'),
+      P(11,'Magnetic Building Tiles (60pc)', 46.0, 58.0, 4.9, 189, 'Creativity, geometry & construction play', 'Educational Toys', '6–8 Years', 'Bestseller', null, '#e9f8ef'),
+      P(12,'Trace & Learn Writing Book', 12.5, null, 4.6, 260, 'Handwriting practice & pencil control', 'Books', '3–5 Years', null, u('photo-1503676260728-1c00da094a0b'), '#eaf0ff'),
+    ];
+    const categories = [
+      { name:'Story Books', icon:'📚', bg:'#fff7e6' },
+      { name:'Educational Toys', icon:'🧸', bg:'#eaf0ff' },
+      { name:'Montessori', icon:'🌿', bg:'#e9f8ef' },
+      { name:'STEM Kits', icon:'🔬', bg:'#fdeee9' },
+      { name:'Alphabet Learning', icon:'🔤', bg:'#eaf0ff' },
+      { name:'Numbers', icon:'🔢', bg:'#e9f8ef' },
+      { name:'Shapes', icon:'🔷', bg:'#fff7e6' },
+      { name:'Animals', icon:'🦊', bg:'#fdeee9' },
+      { name:'Flash Cards', icon:'🃏', bg:'#eaf0ff' },
+      { name:'Puzzles', icon:'🧩', bg:'#e9f8ef' },
+    ];
+    const ages = [
+      { label:'0–2 Years', sub:'Sensory & first words', filter:'0–2 Years', bg:'#FFD54A', img:u('photo-1515488042361-ee00e0ddd4e4') },
+      { label:'3–5 Years', sub:'Play & early learning', filter:'3–5 Years', bg:'#8ED8A8', img:u('photo-1544776193-352d25ca82cd') },
+      { label:'6–8 Years', sub:'Reading & reasoning', filter:'6–8 Years', bg:'#4F7DF3', img:u('photo-1503454537195-1dcabb73ffb9') },
+      { label:'9–12 Years', sub:'STEM & big ideas', filter:'9–12 Years', bg:'#FF7A59', img:u('photo-1509062522246-3755977927d7') },
+    ];
+    const features = [
+      { icon:'🛡', title:'Safe Materials', desc:'Non-toxic, tested to the highest child-safety standards.', bg:'#e9f8ef' },
+      { icon:'🎓', title:'Teacher Approved', desc:'Every product reviewed by early-childhood educators.', bg:'#eaf0ff' },
+      { icon:'🧠', title:'Educational Value', desc:'Chosen for real developmental impact, not just fun.', bg:'#fff7e6' },
+      { icon:'🚚', title:'Fast Delivery', desc:'Free 2–4 day shipping on orders over $40.', bg:'#fdeee9' },
+    ];
+    const benefits = [
+      { icon:'📖', label:'Reading' },{ icon:'💬', label:'Vocabulary' },{ icon:'🔢', label:'Numbers' },{ icon:'🔷', label:'Shapes' },
+      { icon:'🎨', label:'Creativity' },{ icon:'✋', label:'Motor Skills' },{ icon:'🧠', label:'Critical Thinking' },{ icon:'🧩', label:'Problem Solving' },
+    ];
+    const testimonials = [
+      { name:'Priya Sharma', role:'Mom of two', stars:'★★★★★', img:u('photo-1544005313-94ddf0286df2'), quote:'The Montessori set completely changed how my daughter plays — she stays focused for ages and is so proud of herself.' },
+      { name:'Mr. Daniel Okoro', role:'Kindergarten teacher', stars:'★★★★★', img:u('photo-1507003211169-0a1dd7228f2d'), quote:'I stock my whole classroom here. Durable, thoughtful, and the kids genuinely learn from every single piece.' },
+      { name:'Grace Lin', role:'Grandparent & gift buyer', stars:'★★★★★', img:u('photo-1573496359142-b8d87734a5a2'), quote:'Perfect gifts every time. Beautiful packaging and I love that everything has a clear learning purpose.' },
+    ];
+    this._d = { products, categories, ages, features, benefits, testimonials };
+    return this._d;
+  }
+
+  go(page) { this.setState({ page }); window.scrollTo(0, 0); }
+
+  addToCart(p, n) {
+    n = n || 1;
+    this.setState(s => {
+      const cart = s.cart.slice();
+      const ex = cart.find(x => x.id === p.id);
+      if (ex) { ex.qty += n; } else { cart.push({ id:p.id, name:p.name, price:p.price, category:p.category, img:p.img, bg:p.bg, qty:n }); }
+      return { cart };
+    });
+  }
+  changeQty(id, d) {
+    this.setState(s => {
+      let cart = s.cart.slice().map(x => x.id === id ? { ...x, qty: x.qty + d } : x).filter(x => x.qty > 0);
+      return { cart };
+    });
+  }
+  removeItem(id) { this.setState(s => ({ cart: s.cart.filter(x => x.id !== id) })); }
+  toggleWish(id) { this.setState(s => ({ wishlist: { ...s.wishlist, [id]: !s.wishlist[id] } })); }
+
+  decorate(p) {
+    return { ...p,
+      priceLabel: this.money(p.price),
+      oldLabel: p.oldPrice ? this.money(p.oldPrice) : null,
+      rateLine: '★ ' + p.rating.toFixed(1) + ' (' + p.reviews + ')',
+      heart: this.state.wishlist[p.id] ? '❤️' : '♡',
+      noImg: !p.img,
+      caption: p.name + '\nproduct photo',
+      onView: () => { this.setState({ current: p.id, qty: 1 }); this.go('product'); },
+      onAdd: () => this.addToCart(p, 1),
+      onWishlist: () => this.toggleWish(p.id),
+    };
+  }
+
+  renderVals() {
+    const d = this.data();
+    const s = this.state;
+    const cur = d.products.find(p => p.id === s.current) || d.products[0];
+
+    // shop filtering + sort
+    let list = d.products.slice();
+    if (s.filter !== 'All') list = list.filter(p => p.category === s.filter);
+    if (s.ageFilter !== 'All ages') list = list.filter(p => p.age === s.ageFilter);
+    if (s.sort === 'low') list.sort((a,b) => a.price - b.price);
+    else if (s.sort === 'high') list.sort((a,b) => b.price - a.price);
+    else if (s.sort === 'rating') list.sort((a,b) => b.rating - a.rating);
+
+    const filterNames = ['All', ...d.categories.map(c => c.name)];
+    const ageNames = ['All ages', ...d.ages.map(a => a.filter)];
+
+    // cart math
+    const subtotal = s.cart.reduce((t,i) => t + i.price*i.qty, 0);
+    const ship = subtotal > 40 || subtotal === 0 ? 0 : 5.99;
+    const tax = subtotal * 0.07;
+    const total = subtotal + ship + tax;
+    const count = s.cart.reduce((t,i) => t + i.qty, 0);
+
+    const stepState = (n) => {
+      if (s.checkout === 2) return n <= 3;
+      return n <= (s.checkout + 1);
+    };
+    const steps = [
+      { num:'1', label:'Cart', active: true, arrow: true },
+      { num:'2', label:'Checkout', active: s.checkout >= 1, arrow: true },
+      { num:'3', label:'Done', active: s.checkout >= 2, arrow: false },
+    ].map(st => ({
+      ...st,
+      bg: st.active ? '#4F7DF3' : '#e2e8f0',
+      color: st.active ? '#fff' : '#94a3b8',
+      textColor: st.active ? '#1E293B' : '#94a3b8',
+    }));
+
+    return {
+      isHome: s.page === 'home', isShop: s.page === 'shop', isProduct: s.page === 'product', isCart: s.page === 'cart',
+      goHome: () => this.go('home'),
+      goShop: () => { this.setState({ filter:'All', ageFilter:'All ages' }); this.go('shop'); },
+      goCart: () => { this.setState({ checkout: 0 }); this.go('cart'); },
+      cartCount: count,
+
+      categories: d.categories.map(c => ({ ...c, onClick: () => { this.setState({ filter:c.name, ageFilter:'All ages' }); this.go('shop'); } })),
+      ages: d.ages.map(a => ({ ...a, onClick: () => { this.setState({ ageFilter:a.filter, filter:'All' }); this.go('shop'); } })),
+      features: d.features, benefits: d.benefits,
+      testimonials: d.testimonials,
+      bestSellers: d.products.filter(p => p.tag === 'Bestseller').slice(0,4).map(p => this.decorate(p)),
+      featured: [
+        { kicker:'Featured collection', title:'The Montessori Starter Shelf', desc:'Beautifully crafted wooden materials that nurture independence, concentration and a lifelong love of learning — curated by early-childhood educators.', img:null, noImg:true, caption:'Montessori shelf\nlifestyle photo', panelBg:'#f5f9ff', textOrder:1, imgOrder:2, onView:()=>{ this.setState({filter:'Montessori', ageFilter:'All ages'}); this.go('shop'); } },
+        { kicker:'Best in STEM', title:'Little Scientists, Big Ideas', desc:'Hands-on experiment kits and building sets that turn curiosity into confidence — safe, screen-free and endlessly re-playable.', img:'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80', panelBg:'#fff9f0', textOrder:2, imgOrder:1, onView:()=>{ this.setState({filter:'STEM Kits', ageFilter:'All ages'}); this.go('shop'); } },
+      ],
+
+      // shop
+      shopTitle: s.filter === 'All' ? (s.ageFilter === 'All ages' ? 'All Products' : s.ageFilter) : s.filter,
+      shopCount: list.length,
+      shopProducts: list.map(p => this.decorate(p)),
+      filterChips: filterNames.map(n => ({ name:n, onClick: () => this.setState({ filter:n }), activeBg: s.filter===n ? '#eaf0ff' : 'transparent', activeColor: s.filter===n ? '#4F7DF3' : '#475569' })),
+      ageChips: ageNames.map(n => ({ label:n, onClick: () => this.setState({ ageFilter:n }), activeBg: s.ageFilter===n ? '#1E293B' : '#fff', activeColor: s.ageFilter===n ? '#fff' : '#475569' })),
+      onSort: (e) => this.setState({ sort: e.target.value }),
+
+      // product
+      product: { ...this.decorate(cur),
+        desc: 'Thoughtfully designed to make learning irresistible. ' + cur.benefit + '. Made from durable, non-toxic materials and sized just right for little hands — perfect for home, classroom or as a memorable gift.',
+        bullets: [cur.benefit, 'Sturdy, non-toxic and easy to clean', 'Screen-free, open-ended play that grows with your child'],
+        gallery: [cur, ...d.products.filter(p => p.id !== cur.id).slice(0,3)].map(g => ({ img:g.img, bg:g.bg, noImg: !g.img })),
+      },
+      qty: s.qty,
+      incQty: () => this.setState(st => ({ qty: st.qty + 1 })),
+      decQty: () => this.setState(st => ({ qty: Math.max(1, st.qty - 1) })),
+      addProductToCart: () => { this.addToCart(cur, s.qty); this.setState({ checkout: 0 }); this.go('cart'); },
+      related: d.products.filter(p => p.category === cur.category && p.id !== cur.id).concat(d.products.filter(p => p.category !== cur.category)).slice(0,4).map(p => this.decorate(p)),
+
+      // cart
+      cart: s.cart.map(i => ({ ...i, priceLabel: this.money(i.price), lineLabel: this.money(i.price*i.qty), noImg: !i.img, onInc: () => this.changeQty(i.id, 1), onDec: () => this.changeQty(i.id, -1), onRemove: () => this.removeItem(i.id) })),
+      cartEmpty: s.cart.length === 0 && s.checkout < 2,
+      showCart: s.cart.length > 0 && s.checkout === 0,
+      showCheckout: s.cart.length > 0 && s.checkout === 1,
+      showConfirm: s.checkout === 2,
+      subtotalLabel: this.money(subtotal), shipLabel: ship === 0 ? 'FREE' : this.money(ship), taxLabel: this.money(tax), totalLabel: this.money(total),
+      steps,
+      goCheckout: () => { this.setState({ checkout: 1 }); window.scrollTo(0,0); },
+      backToCart: () => this.setState({ checkout: 0 }),
+      placeOrder: () => { this.setState({ checkout: 2, cart: [] }); window.scrollTo(0,0); },
+      orderNo: s.orderNo,
+    };
+  }
+}
+</script>
+</body>
+</html>

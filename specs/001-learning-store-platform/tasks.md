@@ -22,18 +22,18 @@ cover and must fail for the expected reason before production work begins.
 
 **Purpose**: Establish reproducible Next.js 16 development, quality, and deployment foundations.
 
-- [X] T001 Pin the supported Node.js and package-manager versions and add lint, typecheck, test, build, database, worker, and validation scripts in `package.json`
-- [X] T002 Install and configure Prisma, PostgreSQL driver, Zod, React Hook Form, shadcn/ui utilities, `next-auth`, `@auth/prisma-adapter`, Paystack, Cloudinary, logging, testing, accessibility, and chart dependencies in `package.json`
-- [X] T003 Configure strict TypeScript aliases and generated Next.js route types in `tsconfig.json`
-- [X] T004 Configure Next.js 16 Cache Components, standalone output, strict media `remotePatterns`, safe redirects, and production settings in `next.config.ts`
-- [X] T005 [P] Configure Tailwind CSS 4 theme integration and global layer ordering in `src/app/globals.css`
-- [X] T006 [P] Configure ESLint rules for server/client boundaries, accessibility, promises, imports, and test files in `eslint.config.mjs`
-- [X] T007 [P] Configure Vitest workspaces, Testing Library, axe matchers, and coverage thresholds in `vitest.config.ts` and `tests/setup.ts`
-- [X] T008 [P] Configure Playwright projects for Chromium, Firefox, WebKit, mobile viewports, traces, and accessibility evidence in `playwright.config.ts`
-- [X] T009 Create typed environment parsing that separates server secrets from intentional public values in `src/server/env.ts` and `.env.example`
-- [X] T010 [P] Create production-safe structured logging, request IDs, PII redaction, and error reporting adapters in `src/server/observability/logger.ts` and `src/server/observability/instrumentation.ts`
-- [X] T011 [P] Add liveness/readiness Route Handlers with safe dependency output in `src/app/api/health/live/route.ts` and `src/app/api/health/ready/route.ts`
-- [X] T012 Configure CI jobs for install, lint, typecheck, unit/integration/E2E, accessibility, security, migration, and production-build gates in `.github/workflows/ci.yml`
+- [x] T001 Pin the supported Node.js and package-manager versions and add lint, typecheck, test, build, database, worker, and validation scripts in `package.json`
+- [x] T002 Install and configure Prisma, PostgreSQL driver, Zod, React Hook Form, shadcn/ui utilities, `next-auth`, `@auth/prisma-adapter`, Paystack, Cloudinary, logging, testing, accessibility, and chart dependencies in `package.json`
+- [x] T003 Configure strict TypeScript aliases and generated Next.js route types in `tsconfig.json`
+- [x] T004 Configure Next.js 16 Cache Components, standalone output, strict media `remotePatterns`, safe redirects, and production settings in `next.config.ts`
+- [x] T005 [P] Configure Tailwind CSS 4 theme integration and global layer ordering in `src/app/globals.css`
+- [x] T006 [P] Configure ESLint rules for server/client boundaries, accessibility, promises, imports, and test files in `eslint.config.mjs`
+- [x] T007 [P] Configure Vitest workspaces, Testing Library, axe matchers, and coverage thresholds in `vitest.config.ts` and `tests/setup.ts`
+- [x] T008 [P] Configure Playwright projects for Chromium, Firefox, WebKit, mobile viewports, traces, and accessibility evidence in `playwright.config.ts`
+- [x] T009 Create typed environment parsing that separates server secrets from intentional public values in `src/server/env.ts` and `.env.example`
+- [x] T010 [P] Create production-safe structured logging, request IDs, PII redaction, and error reporting adapters in `src/server/observability/logger.ts` and `src/server/observability/instrumentation.ts`
+- [x] T011 [P] Add liveness/readiness Route Handlers with safe dependency output in `src/app/api/health/live/route.ts` and `src/app/api/health/ready/route.ts`
+- [x] T012 Configure CI jobs for install, lint, typecheck, unit/integration/E2E, accessibility, security, migration, and production-build gates in `.github/workflows/ci.yml`
 
 ---
 
@@ -43,24 +43,24 @@ cover and must fail for the expected reason before production work begins.
 
 **⚠️ CRITICAL**: User-story frontend work starts only after this phase passes accessibility and responsive checks.
 
-- [ ] T013 Define accessible brand colour, typography, spacing, radius, elevation, motion, breakpoint, and focus tokens in `src/styles/tokens.css`
-- [ ] T014 Configure shadcn/ui aliases and token mappings in `components.json` and `src/lib/cn.ts`
-- [ ] T015 [P] Write component tests for Button, Link, Badge, Card, Separator, Skeleton, Alert, and Spinner states in `tests/component/ui/primitives.test.tsx`
-- [ ] T016 [P] Write keyboard, focus, error-summary, and screen-reader tests for form primitives in `tests/component/ui/forms.test.tsx`
-- [ ] T017 [P] Write responsive and keyboard tests for Dialog, Drawer, Popover, Menu, Tabs, Pagination, and DataTable in `tests/component/ui/composites.test.tsx`
-- [ ] T018 Implement Button, Link, Badge, Card, Separator, Skeleton, Alert, and Spinner primitives in `src/components/ui/`
-- [ ] T019 Implement Label, Input, Select, Checkbox, RadioGroup, Textarea, FieldError, ErrorSummary, and FormActions primitives in `src/components/ui/`
-- [ ] T020 Implement Dialog, Drawer, Popover, Menu, Tabs, Pagination, and responsive DataTable primitives in `src/components/ui/`
-- [ ] T021 [P] Create reusable LoadingState, EmptyState, ErrorState, ForbiddenState, OfflineState, and SuccessState components in `src/components/states/`
-- [ ] T022 [P] Create responsive ImageGallery, VideoPlayer, PriceDisplay, StockStatus, and EducationalAttribute components in `src/components/storefront/`
-- [ ] T023 [P] Create accessible chart wrapper, legend, tooltip, date filter, summary table, and reduced-motion behavior in `src/components/charts/`
-- [ ] T024 Create typed frontend DTOs and fixture gateways for catalogue, cart, checkout, account, order, and admin screens in `src/lib/fixtures/`
-- [ ] T025 Create the 320px-first storefront header, navigation, search trigger, cart indicator, footer, and skip link in `src/app/(store)/layout.tsx` and `src/components/storefront/shell/`
-- [ ] T026 Create the responsive admin shell, permission-aware navigation placeholders, command bar, breadcrumbs, and mobile drawer in `src/app/(admin)/admin/layout.tsx` and `src/components/admin/shell/`
-- [ ] T027 [P] Create global not-found, route error, global error, and route loading boundaries in `src/app/not-found.tsx`, `src/app/error.tsx`, `src/app/global-error.tsx`, and `src/app/loading.tsx`
-- [ ] T028 [P] Add a component accessibility/responsive harness covering 320px, tablet, and desktop states in `src/app/dev/components/page.tsx`
+- [x] T013 Define accessible brand colour, typography, spacing, radius, elevation, motion, breakpoint, and focus tokens in `src/styles/tokens.css`
+- [x] T014 Configure shadcn/ui aliases and token mappings in `components.json` and `src/lib/cn.ts`
+- [x] T015 [P] Write component tests for Button, Link, Badge, Card, Separator, Skeleton, Alert, and Spinner states in `tests/component/ui/primitives.test.tsx`
+- [x] T016 [P] Write keyboard, focus, error-summary, and screen-reader tests for form primitives in `tests/component/ui/forms.test.tsx`
+- [x] T017 [P] Write responsive and keyboard tests for Dialog, Drawer, Popover, Menu, Tabs, Pagination, and DataTable in `tests/component/ui/composites.test.tsx`
+- [x] T018 Implement Button, Link, Badge, Card, Separator, Skeleton, Alert, and Spinner primitives in `src/components/ui/`
+- [x] T019 Implement Label, Input, Select, Checkbox, RadioGroup, Textarea, FieldError, ErrorSummary, and FormActions primitives in `src/components/ui/`
+- [x] T020 Implement Dialog, Drawer, Popover, Menu, Tabs, Pagination, and responsive DataTable primitives in `src/components/ui/`
+- [x] T021 [P] Create reusable LoadingState, EmptyState, ErrorState, ForbiddenState, OfflineState, and SuccessState components in `src/components/states/`
+- [x] T022 [P] Create responsive ImageGallery, VideoPlayer, PriceDisplay, StockStatus, and EducationalAttribute components in `src/components/storefront/`
+- [x] T023 [P] Create accessible chart wrapper, legend, tooltip, date filter, summary table, and reduced-motion behavior in `src/components/charts/`
+- [x] T024 Create typed frontend DTOs and fixture gateways for catalogue, cart, checkout, account, order, and admin screens in `src/lib/fixtures/`
+- [x] T025 Create the 320px-first storefront header, navigation, search trigger, cart indicator, footer, and skip link in `src/app/(store)/layout.tsx` and `src/components/storefront/shell/`
+- [x] T026 Create the responsive admin shell, permission-aware navigation placeholders, command bar, breadcrumbs, and mobile drawer in `src/app/(admin)/admin/layout.tsx` and `src/components/admin/shell/`
+- [x] T027 [P] Create global not-found, route error, global error, and route loading boundaries in `src/app/not-found.tsx`, `src/app/error.tsx`, `src/app/global-error.tsx`, and `src/app/loading.tsx`
+- [x] T028 [P] Add a component accessibility/responsive harness covering 320px, tablet, and desktop states in `src/app/dev/components/page.tsx`
 - [ ] T029 Run and document design-system keyboard, screen-reader, 200% zoom, 400% reflow, contrast, and reduced-motion results in `specs/001-learning-store-platform/evidence/design-system-a11y.md`
-- [ ] T030 Remove or production-disable the component harness route and verify no fixture-only development route ships via `src/app/dev/components/page.tsx` and `next.config.ts`
+- [x] T030 Remove or production-disable the component harness route and verify no fixture-only development route ships via `src/app/dev/components/page.tsx` and `next.config.ts`
 
 **Checkpoint**: Shared UI is accessible, responsive, documented, and stable enough for parallel story work.
 
@@ -433,4 +433,3 @@ product discovery experience before cart, payment, and administrative complexity
 - Async Next.js 16 `params`, `searchParams`, `cookies()`, and `headers()` must be awaited.
 - No production task may weaken WCAG 2.2 AA, payment correctness, audit protection, or transparent commerce.
 - Commit after each task or cohesive task group and attach checkpoint evidence before advancing phases.
-
