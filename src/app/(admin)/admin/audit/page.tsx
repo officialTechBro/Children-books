@@ -1,23 +1,20 @@
-import { AccessPageHeader } from "@/components/admin/access/AccessPageHeader";
-import { AuditTable } from "@/components/admin/access/AuditTable";
-import { AppLink } from "@/components/navigation/AppLink";
+import { AuditManager } from "@/components/admin/audit/AuditManager";
+import { findMockUser, listMockAuditEvents } from "@/lib/fixtures";
 import { requireAdminPage } from "@/modules/authorization";
+import type { AdminAuditEvent } from "@/types/admin-audit";
 
 export default async function AuditPage() {
-  await requireAdminPage("audit:view");
-  return (
-    <>
-      <AccessPageHeader
-        eyebrow="Tamper-evident evidence"
-        title="Audit activity"
-        description="Search redacted administrative evidence. Viewing and exporting this evidence creates a separate audit event."
-      />
-      <div className="mb-4 flex justify-end">
-        <AppLink href="/api/admin/audit/export" appearance="button">
-          Export redacted CSV
-        </AppLink>
-      </div>
-      <AuditTable />
-    </>
-  );
+  const actor = await requireAdminPage("audit:view");
+  const events: AdminAuditEvent[] = listMockAuditEvents().map((event) => ({
+    id: event.id,
+    occurredAt: event.occurredAt,
+    actor: event.actorUserId ? (findMockUser(event.actorUserId)?.name ?? "Deleted user") : "System",
+    action: event.action,
+    entityType: event.entityType,
+    entityId: event.entityId,
+    result: event.result,
+    reason: event.reason,
+  }));
+
+  return <AuditManager initialEvents={events} canExport={actor.permissions.has("audit:export")} />;
 }

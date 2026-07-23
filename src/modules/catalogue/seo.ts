@@ -7,13 +7,13 @@ export function buildProductMetadata(product: CatalogueProductDto): Metadata {
   const canonical = `/products/${product.slug}`;
   return {
     title: `${product.name} | ChildrenBooks`,
-    description: `${product.benefit}. Suitable for ${product.ageRange}. Shop from ChildrenBooks Nigeria.`,
+    description: `${product.benefits.join(". ")}. Suitable for ${product.ageRange}. Shop from ChildrenBooks Nigeria.`,
     alternates: { canonical },
     openGraph: {
       type: "website",
       url: canonical,
       title: product.name,
-      description: product.benefit,
+      description: product.benefits.join(". "),
       images: [{ url: product.imageUrl, alt: product.name }],
     },
   };

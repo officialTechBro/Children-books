@@ -17,7 +17,7 @@ export interface CatalogueProductDto {
   sku: string;
   name: string;
   description: string;
-  benefit: string;
+  benefits: readonly string[];
   category: string;
   ageRange: string;
   learningObjectives: readonly string[];

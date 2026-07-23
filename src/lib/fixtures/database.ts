@@ -50,7 +50,7 @@ export interface MockProduct {
   slug: string;
   name: string;
   description: string;
-  benefit: string;
+  benefits: readonly string[];
   category: string;
   ageRange: string;
   learningObjectives: readonly string[];
@@ -159,6 +159,7 @@ export const MOCK_PERMISSIONS = [
   "orders:read",
   "orders:manage",
   "customers:read",
+  "customers:manage",
   "reviews:moderate",
   "refunds:create",
   "audit:view",
@@ -556,7 +557,11 @@ export const MOCK_PRODUCTS: readonly MockProduct[] = MOCK_PRODUCT_SEEDS.map(
       .replace(/(^-|-$)/g, ""),
     name,
     description: `${name} is a carefully selected learning resource for Nigerian families, teachers, and schools.`,
-    benefit,
+    benefits: [
+      benefit,
+      "Encourages confident learning through play",
+      "Supports independent thinking and curiosity",
+    ],
     category,
     ageRange: age,
     learningObjectives: [benefit, "Encourages confident learning through play"],

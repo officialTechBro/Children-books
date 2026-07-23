@@ -51,7 +51,7 @@ export function getProductStory(product: ShopProduct): ProductStory {
   return (
     CATEGORY_STORIES[product.category] ?? {
       ...DEFAULT_STORY,
-      description: `${DEFAULT_STORY.description} ${product.benefit}.`,
+      description: `${DEFAULT_STORY.description} ${product.benefits.join(". ")}.`,
     }
   );
 }

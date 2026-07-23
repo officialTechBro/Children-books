@@ -16,7 +16,7 @@ function toDto(product: (typeof MOCK_PRODUCTS)[number]): CatalogueProductDto {
     sku: product.sku,
     name: product.name,
     description: product.description,
-    benefit: product.benefit,
+    benefits: product.benefits,
     category: product.category,
     ageRange: product.ageRange,
     learningObjectives: product.learningObjectives,
@@ -50,7 +50,7 @@ export async function searchPublishedProducts(query: CatalogueQuery): Promise<Ca
       product.name,
       product.sku,
       product.category,
-      product.benefit,
+      ...product.benefits,
       ...product.learningObjectives,
     ].some((value) => value.toLowerCase().includes(normalizedQuery));
   }).map(toDto);

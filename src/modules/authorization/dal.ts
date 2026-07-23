@@ -2,10 +2,10 @@ import "server-only";
 
 import { getServerSession } from "next-auth";
 
-import { prisma } from "@/server/db/prisma";
+import { writeAuditEvent } from "@/modules/audit";
 import { authOptions } from "@/server/auth/config";
 import { getMockAuthorizationUser } from "@/server/auth/mock-session";
-import { writeAuditEvent } from "@/modules/audit";
+import { prisma } from "@/server/db/prisma";
 
 import { AuthorizationError, type AuthorizationUser, type OwnedResource } from "./types";
 
@@ -70,7 +70,7 @@ export async function requireUser(): Promise<AuthorizationUser> {
     ),
   };
   const isAdministrator = authorizationUser.roles.some(
-    (role) => role === "super-admin" || role === "admin",
+    (role) => role === "super-admin" || role === "admin" || role.startsWith("admin-"),
   );
   const adminSessionExpired =
     isAdministrator && Date.now() - user.sessions[0].createdAt.getTime() > 8 * 60 * 60 * 1000;

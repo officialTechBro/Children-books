@@ -7,7 +7,7 @@ export interface ShopProduct {
   oldPrice?: number;
   rating: number;
   reviews: number;
-  benefit: string;
+  benefits: readonly string[];
   category: string;
   age: string;
   tag?: "Bestseller" | "New" | "Sale";

@@ -12,7 +12,7 @@ export function catalogueProductToShopProduct(product: CatalogueProductDto): Sho
     oldPrice: product.compareAtPriceNaira,
     rating: product.rating,
     reviews: product.reviewCount,
-    benefit: product.benefit,
+    benefits: product.benefits,
     category: product.category,
     age: product.ageRange,
     tag: product.badge,

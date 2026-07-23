@@ -14,6 +14,7 @@ const PERMISSION_DESCRIPTIONS: Readonly<Record<(typeof MOCK_PERMISSIONS)[number]
   "orders:read": "View minimized order details",
   "orders:manage": "Advance valid order lifecycle states",
   "customers:read": "View minimized customer profiles",
+  "customers:manage": "Manage customer account status",
   "reviews:moderate": "Approve or reject eligible product reviews",
   "refunds:create": "Initiate a refund after recent authentication",
   "audit:view": "View redacted security and administration activity",

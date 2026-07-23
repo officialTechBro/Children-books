@@ -1,6 +1,7 @@
 import { Heart, PackageCheck, Star } from "lucide-react";
 import Image from "next/image";
 
+import { AppLink } from "@/components/navigation/AppLink";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -13,12 +14,17 @@ export function ProductSection() {
     <section className="container-shell py-14 sm:py-16 lg:py-20">
       <SectionHeading eyebrow="Loved on repeat" title="Playroom favourites." />
       <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
-        {products.map(([name, benefit, price, old, image]) => (
+        {products.map(([name, benefit, price, old, image, slug]) => (
           <Card
             data-reveal
             key={name}
-            className="group overflow-hidden border border-[#eef1f5] bg-white p-0 shadow-[0_18px_50px_rgba(30,41,59,.08)]"
+            className="group relative overflow-hidden border border-[#eef1f5] bg-white p-0 shadow-[0_18px_50px_rgba(30,41,59,.08)] transition-transform hover:-translate-y-1"
           >
+            <AppLink
+              href={`/products/${slug}`}
+              aria-label={`View ${name}`}
+              className="absolute inset-0 z-10 rounded-[inherit] no-underline"
+            />
             <div className="relative aspect-[4/3] overflow-hidden bg-[#eaf0ff]">
               <Image
                 src={image}
@@ -31,9 +37,10 @@ export function ProductSection() {
                 Family favourite
               </Badge>
               <Button
+                type="button"
                 variant="ghost"
                 size="icon"
-                className="absolute right-3 top-3 z-10 min-h-11 min-w-11 cursor-pointer rounded-full bg-white/90 sm:right-4 sm:top-4"
+                className="absolute right-3 top-3 z-20 min-h-11 min-w-11 cursor-pointer rounded-full bg-white/90 sm:right-4 sm:top-4"
                 aria-label={`Save ${name}`}
               >
                 <Heart />
@@ -57,8 +64,9 @@ export function ProductSection() {
                   )}
                 </p>
                 <Button
+                  type="button"
                   size="icon"
-                  className="min-h-11 min-w-11 cursor-pointer rounded-xl bg-[#4f7df3] text-white"
+                  className="relative z-20 min-h-11 min-w-11 cursor-pointer rounded-xl bg-[#4f7df3] text-white"
                   aria-label={`Add ${name} to cart`}
                 >
                   <PackageCheck />

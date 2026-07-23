@@ -73,7 +73,7 @@ export function ProductCard({ product }: { product: ShopProduct }) {
         >
           {product.name}
         </AppLink>
-        <p className="mt-1 min-h-10 text-sm leading-5 text-[#64748b]">{product.benefit}</p>
+        <p className="mt-1 min-h-10 text-sm leading-5 text-[#64748b]">{product.benefits[0]}</p>
         <div className="mt-4 flex items-end justify-between gap-3">
           <div>
             <p className="text-lg font-black text-[#1e293b]">{formatNaira(product.price)}</p>

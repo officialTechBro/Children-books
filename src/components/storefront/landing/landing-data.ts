@@ -63,6 +63,7 @@ export const products = [
     "₦24,900",
     "₦29,900",
     "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=900&q=82",
+    "wooden-alphabet-puzzle-board",
   ],
   [
     "My First Story Library",
@@ -70,6 +71,7 @@ export const products = [
     "₦38,000",
     null,
     "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=900&q=82",
+    "my-first-story-library",
   ],
   [
     "Rainbow Shape Sorter",
@@ -77,6 +79,7 @@ export const products = [
     "₦19,500",
     "₦26,000",
     "https://images.unsplash.com/photo-1611996575749-79a3a250f948?auto=format&fit=crop&w=900&q=82",
+    "rainbow-shape-sorter-cube",
   ],
   [
     "Junior Engineer Lab",
@@ -84,6 +87,7 @@ export const products = [
     "₦44,000",
     null,
     "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=82",
+    "stem-junior-engineer-kit",
   ],
 ] as const;
 

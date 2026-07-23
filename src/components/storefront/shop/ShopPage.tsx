@@ -73,7 +73,7 @@ export function ShopPage({
           product.name,
           product.sku,
           product.category,
-          product.benefit,
+          ...product.benefits,
           ...product.learningObjectives,
         ].some((value) => value.toLowerCase().includes(query));
       return categoryMatches && ageMatches && objectiveMatches && queryMatches;
