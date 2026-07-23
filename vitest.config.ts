@@ -38,7 +38,11 @@ export default defineConfig({
         test: {
           name: "integration",
           environment: "node",
-          include: ["tests/integration/**/*.test.ts", "tests/contract/**/*.test.ts"],
+          include: [
+            "tests/integration/**/*.test.ts",
+            "tests/contract/**/*.test.ts",
+            "tests/architecture/**/*.test.ts",
+          ],
         },
       },
     ],

@@ -1,6 +1,6 @@
 "use client";
 
-import { LogOut, Search, UserRound } from "lucide-react";
+import { LayoutDashboard, LogOut, Search } from "lucide-react";
 import { signOut } from "next-auth/react";
 
 import { AppLink } from "@/components/navigation/AppLink";
@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -18,6 +19,7 @@ import { Input } from "@/components/ui/input";
 export interface HeaderUser {
   name: string;
   email: string;
+  canAccessDashboard?: boolean;
 }
 
 interface StoreHeaderActionsProps {
@@ -80,6 +82,22 @@ function SignedOutActions() {
 }
 
 function SignedInMenu({ user }: { user: HeaderUser }) {
+  const initials = user.name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((name) => name.charAt(0).toUpperCase())
+    .join("");
+
+  async function logOut(): Promise<void> {
+    const mockResponse = await fetch("/api/testing/mock-logout", { method: "POST" });
+    if (mockResponse.ok) {
+      window.location.assign("/");
+      return;
+    }
+    await signOut({ callbackUrl: "/" });
+  }
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -87,32 +105,43 @@ function SignedInMenu({ user }: { user: HeaderUser }) {
           <Button
             variant="ghost"
             size="icon"
-            className="min-h-11 min-w-11 cursor-pointer rounded-full"
-            aria-label="Open account menu"
+            className="min-h-11 min-w-11 cursor-pointer rounded-full bg-[#eaf0ff] font-black text-[#3a63cc] hover:bg-[#dce6ff]"
+            aria-label={`Open account menu for ${user.name}`}
           />
         }
       >
-        <UserRound />
+        <span aria-hidden="true">{initials || "U"}</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
         sideOffset={8}
         className="w-72 rounded-2xl border border-[#eef1f5] bg-white p-2 shadow-xl"
       >
-        <DropdownMenuLabel className="px-3 py-2">
-          <span className="block truncate text-sm font-black text-[#1e293b]">{user.name}</span>
-          <span className="mt-1 block truncate text-xs font-normal text-muted-foreground">
-            {user.email}
-          </span>
-        </DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem
-          className="min-h-11 cursor-pointer rounded-xl px-3"
-          onClick={() => void signOut({ callbackUrl: "/" })}
-        >
-          <LogOut className="mr-2" />
-          Log out
-        </DropdownMenuItem>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="px-3 py-2">
+            <span className="block truncate text-sm font-black text-[#1e293b]">{user.name}</span>
+            <span className="mt-1 block truncate text-xs font-normal text-muted-foreground">
+              {user.email}
+            </span>
+          </DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          {user.canAccessDashboard && (
+            <DropdownMenuItem
+              render={<AppLink href="/admin" className="no-underline" />}
+              className="min-h-11 cursor-pointer rounded-xl px-3 text-[#1e293b]"
+            >
+              <LayoutDashboard className="mr-2" />
+              Dashboard
+            </DropdownMenuItem>
+          )}
+          <DropdownMenuItem
+            className="min-h-11 cursor-pointer rounded-xl px-3"
+            onClick={() => void logOut()}
+          >
+            <LogOut className="mr-2" />
+            Log out
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );

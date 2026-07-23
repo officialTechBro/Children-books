@@ -1,8 +1,11 @@
 import { StoreFooter } from "@/components/storefront/shell/StoreFooter";
 import { StoreHeader } from "@/components/storefront/shell/StoreHeader";
 import { StorefrontProvider } from "@/components/storefront/state/StorefrontProvider";
+import { getMockAuthorizationUser } from "@/server/auth/mock-session";
 
-export default function StoreLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function StoreLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const mockUser = await getMockAuthorizationUser();
+
   return (
     <StorefrontProvider>
       <a
@@ -11,7 +14,19 @@ export default function StoreLayout({ children }: Readonly<{ children: React.Rea
       >
         Skip to main content
       </a>
-      <StoreHeader />
+      <StoreHeader
+        user={
+          mockUser
+            ? {
+                name: mockUser.name ?? "ChildrenBooks customer",
+                email: mockUser.email ?? "",
+                canAccessDashboard: mockUser.roles.some(
+                  (role) => role === "super-admin" || role === "admin",
+                ),
+              }
+            : null
+        }
+      />
       <main id="main-content" tabIndex={-1} className="flex-1">
         {children}
       </main>

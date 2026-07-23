@@ -2,8 +2,10 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, CheckCircle2, LockKeyhole } from "lucide-react";
+import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 
+import { AppLink } from "@/components/navigation/AppLink";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -23,9 +25,10 @@ const inputClassName =
 
 export function AuthForm({ mode }: AuthFormProps) {
   const signup = mode === "signup";
+  const [authenticationError, setAuthenticationError] = useState<string | null>(null);
   const {
     control,
-    formState: { errors, isSubmitSuccessful },
+    formState: { errors, isSubmitting, isSubmitSuccessful },
     handleSubmit,
     register,
   } = useForm<AuthFormValues>({
@@ -40,8 +43,29 @@ export function AuthForm({ mode }: AuthFormProps) {
     },
   });
 
-  function submitValidatedForm(values: AuthFormValues): void {
-    void values;
+  async function submitValidatedForm(values: AuthFormValues): Promise<void> {
+    setAuthenticationError(null);
+    if (signup) return;
+
+    const response = await fetch("/api/testing/mock-login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: values.email,
+        password: values.password,
+        remember: values.remember,
+      }),
+    });
+    const result = (await response.json()) as {
+      destination?: string;
+      error?: string;
+      success?: boolean;
+    };
+    if (!response.ok || !result.success || !result.destination) {
+      setAuthenticationError(result.error ?? "We could not log you in. Please try again.");
+      return;
+    }
+    window.location.assign(result.destination);
   }
 
   return (
@@ -154,7 +178,7 @@ export function AuthForm({ mode }: AuthFormProps) {
           )}
         />
       ) : (
-        <div className="flex items-center gap-4">
+        <div className="flex items-center justify-between gap-4">
           <Controller
             name="remember"
             control={control}
@@ -175,18 +199,39 @@ export function AuthForm({ mode }: AuthFormProps) {
               </div>
             )}
           />
+          <AppLink href="/forgot-password" className="text-sm font-semibold text-[#4f7df3]">
+            Forgot password?
+          </AppLink>
         </div>
       )}
 
       <Button
         type="submit"
+        disabled={isSubmitting}
         className="min-h-12 w-full cursor-pointer rounded-xl bg-[#4f7df3] text-base font-bold text-white shadow-[0_12px_28px_rgba(79,125,243,.24)] hover:bg-[#3a63cc] sm:min-h-13"
       >
-        {signup ? "Create my account" : "Log in securely"}
+        {isSubmitting ? "Signing in…" : signup ? "Create my account" : "Log in securely"}
         <ArrowRight />
       </Button>
 
-      {isSubmitSuccessful && (
+      {authenticationError && (
+        <Alert variant="destructive">
+          <AlertTitle>Unable to log in</AlertTitle>
+          <AlertDescription>{authenticationError}</AlertDescription>
+        </Alert>
+      )}
+
+      {!signup && process.env.NODE_ENV !== "production" && (
+        <Alert className="border-[#dce3ec] bg-[#f8fafc] text-[#334155]">
+          <AlertTitle>Development demo account</AlertTitle>
+          <AlertDescription className="space-y-1 text-xs">
+            <span className="block">Super admin: amaka.admin@childrenbooks.test</span>
+            <span className="block">Password: Demo@ChildrenBooks2026</span>
+          </AlertDescription>
+        </Alert>
+      )}
+
+      {signup && isSubmitSuccessful && (
         <Alert className="border-[#cfe8d8] bg-[#f0fbf4] text-[#245d38]">
           <CheckCircle2 />
           <AlertTitle>Details validated</AlertTitle>

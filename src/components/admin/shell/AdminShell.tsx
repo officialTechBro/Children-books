@@ -5,7 +5,9 @@ import {
   Menu as MenuIcon,
   Package,
   Search,
+  ScrollText,
   Settings,
+  ShieldCheck,
   ShoppingCart,
   Users,
 } from "lucide-react";
@@ -23,8 +25,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/cn";
 
-export type AdminPermission =
-  "dashboard:view" | "products:read" | "orders:read" | "customers:read" | "settings:read";
+export type AdminPermission = string;
 const links = [
   {
     href: "/admin",
@@ -49,6 +50,18 @@ const links = [
     label: "Customers",
     permission: "customers:read" as const,
     icon: Users,
+  },
+  {
+    href: "/admin/audit",
+    label: "Audit activity",
+    permission: "audit:view" as const,
+    icon: ScrollText,
+  },
+  {
+    href: "/admin/settings/roles",
+    label: "Access control",
+    permission: "roles:read" as const,
+    icon: ShieldCheck,
   },
   {
     href: "/admin/settings",
