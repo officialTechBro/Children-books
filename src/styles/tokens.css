@@ -1,10 +1,10 @@
 :root {
-  --brand-50: oklch(97% 0.03 145);
-  --brand-100: oklch(92% 0.07 145);
-  --brand-500: oklch(63% 0.16 145);
-  --brand-600: oklch(55% 0.16 145);
-  --brand-700: oklch(46% 0.13 145);
-  --accent-500: oklch(75% 0.15 75);
+  --brand-50: #eaf0ff;
+  --brand-100: #dce6ff;
+  --brand-500: #6b8ef5;
+  --brand-600: #4f7df3;
+  --brand-700: #3a63cc;
+  --accent-500: #ff7a59;
   --info-500: oklch(66% 0.15 245);
   --success-500: oklch(63% 0.16 145);
   --warning-500: oklch(76% 0.15 75);

@@ -12,7 +12,6 @@ import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
-export const dynamic = "force-dynamic";
 export default function ComponentHarnessPage() {
   if (process.env.NODE_ENV === "production") notFound();
   return (

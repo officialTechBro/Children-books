@@ -1,4 +1,4 @@
-import { Baloo_2, Geist_Mono, Nunito } from "next/font/google";
+import { Fredoka, Geist_Mono, Nunito } from "next/font/google";
 
 import type { Metadata } from "next";
 
@@ -9,7 +9,7 @@ const bodyFont = Nunito({
   subsets: ["latin"],
 });
 
-const headingFont = Baloo_2({
+const headingFont = Fredoka({
   variable: "--font-heading-family",
   subsets: ["latin"],
 });
@@ -20,8 +20,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Children Books",
-  description: "Educational books, toys, and learning resources for curious young minds.",
+  title: "ChildrenBooks",
+  description: "Purposeful books, toys, and learning resources for curious young minds.",
 };
 
 export default function RootLayout({
