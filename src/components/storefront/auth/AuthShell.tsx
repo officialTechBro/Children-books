@@ -134,7 +134,7 @@ export function AuthShell({ mode }: AuthShellProps) {
               <p className={`text-center text-sm text-[#64748b] ${signup ? "mt-5" : "mt-7"}`}>
                 {signup ? "Already have an account?" : "New to ChildrenBooks?"}{" "}
                 <AppLink
-                  href={signup ? "/login" : "/signup"}
+                  href={signup ? "/login" : "/register"}
                   className="font-black text-[#4f7df3] no-underline hover:underline"
                 >
                   {signup ? "Log in" : "Create an account"}

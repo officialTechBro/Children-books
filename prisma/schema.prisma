@@ -1,0 +1,176 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AuditResult {
+  ALLOWED
+  DENIED
+  FAILED
+}
+
+model User {
+  id                String    @id @default(uuid()) @db.Uuid
+  name              String?
+  email             String?   @unique
+  emailVerified     DateTime? @db.Timestamptz(6)
+  image             String?
+  passwordHash      String?
+  lastAuthenticatedAt DateTime? @db.Timestamptz(6)
+  disabledAt        DateTime? @db.Timestamptz(6)
+  deletedAt         DateTime? @db.Timestamptz(6)
+  createdAt         DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt         DateTime  @updatedAt @db.Timestamptz(6)
+  version           Int       @default(1)
+  accounts          Account[]
+  sessions          Session[]
+  recoveryTokens    RecoveryToken[]
+  roleGrants        UserRoleGrant[]
+  auditEntries      AuditLog[] @relation("AuditActor")
+
+  @@index([disabledAt, deletedAt])
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(uuid()) @db.Uuid
+  userId            String  @db.Uuid
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+  @@map("accounts")
+}
+
+model Session {
+  id                  String   @id @default(uuid()) @db.Uuid
+  sessionToken        String   @unique
+  userId              String   @db.Uuid
+  expires             DateTime @db.Timestamptz(6)
+  createdAt           DateTime @default(now()) @db.Timestamptz(6)
+  lastSeenAt          DateTime @default(now()) @db.Timestamptz(6)
+  rotatedAt           DateTime? @db.Timestamptz(6)
+  revokedAt           DateTime? @db.Timestamptz(6)
+  revocationReason    String?
+  authenticationLevel Int      @default(1)
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt, expires])
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime @db.Timestamptz(6)
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+model RecoveryToken {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @db.Uuid
+  tokenHash  String    @unique
+  expiresAt  DateTime  @db.Timestamptz(6)
+  consumedAt DateTime? @db.Timestamptz(6)
+  createdAt  DateTime  @default(now()) @db.Timestamptz(6)
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+  @@map("recovery_tokens")
+}
+
+model Role {
+  id          String           @id @default(uuid()) @db.Uuid
+  key         String           @unique
+  name        String
+  description String?
+  isSystem    Boolean          @default(false)
+  createdAt   DateTime         @default(now()) @db.Timestamptz(6)
+  updatedAt   DateTime         @updatedAt @db.Timestamptz(6)
+  version     Int              @default(1)
+  permissions RolePermission[]
+  grants      UserRoleGrant[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          String           @id @default(uuid()) @db.Uuid
+  key         String           @unique
+  description String
+  createdAt   DateTime         @default(now()) @db.Timestamptz(6)
+  roles       RolePermission[]
+
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       String     @db.Uuid
+  permissionId String     @db.Uuid
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+  @@map("role_permissions")
+}
+
+model UserRoleGrant {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @db.Uuid
+  roleId     String    @db.Uuid
+  grantedBy  String?   @db.Uuid
+  validFrom  DateTime  @default(now()) @db.Timestamptz(6)
+  validUntil DateTime? @db.Timestamptz(6)
+  revokedAt  DateTime? @db.Timestamptz(6)
+  reason     String?
+  createdAt  DateTime  @default(now()) @db.Timestamptz(6)
+  user       User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+  role       Role      @relation(fields: [roleId], references: [id], onDelete: Restrict)
+
+  @@index([userId, revokedAt, validUntil])
+  @@index([roleId, revokedAt])
+  @@map("user_role_grants")
+}
+
+model AuditLog {
+  id              String      @id @default(uuid()) @db.Uuid
+  occurredAt      DateTime    @default(now()) @db.Timestamptz(6)
+  actorUserId     String?     @db.Uuid
+  actorSessionId  String?
+  actorRoleKeys   String[]
+  action          String
+  entityType      String
+  entityId        String?
+  result          AuditResult
+  before          Json?
+  after           Json?
+  requestId       String?
+  correlationId   String?
+  networkHash     String?
+  userAgentHash   String?
+  reason          String?
+  previousHash    String?
+  entryHash       String      @unique
+  actor           User?       @relation("AuditActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([actorUserId, occurredAt(sort: Desc)])
+  @@index([entityType, entityId, occurredAt(sort: Desc)])
+  @@index([action, result, occurredAt(sort: Desc)])
+  @@map("audit_logs")
+}

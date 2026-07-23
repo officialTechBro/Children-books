@@ -73,23 +73,23 @@ cover and must fail for the expected reason before production work begins.
 **Independent Test**: Customer, admin, and super-admin permission boundaries are enforced server-side for refund,
 role changes, audit access, exports, and permanent deletion, with allowed and denied attempts recorded.
 
-- [ ] T031 [P] [US6] Write login, recovery, generic-error, session-expiry, step-up, and responsive auth-form tests in `tests/component/auth/auth-flows.test.tsx`
-- [ ] T032 [P] [US6] Write permission-aware admin navigation and forbidden/not-found state tests in `tests/component/admin/authorization-ui.test.tsx`
-- [ ] T033 [P] [US6] Write searchable audit table, detail diff, redaction, and export-access tests in `tests/component/admin/audit-log.test.tsx`
-- [ ] T034 [US6] Build customer/admin login, registration, verification, recovery, and step-up pages in `src/app/(auth)/`
-- [ ] T035 [US6] Build fixture-backed role/permission management and protected audit viewer in `src/app/(admin)/admin/settings/roles/page.tsx`, `src/app/(admin)/admin/settings/permissions/page.tsx`, and `src/app/(admin)/admin/audit/page.tsx`
-- [ ] T036 [P] [US6] Write PostgreSQL User, Account, Session, token, Role, Permission, grants, AuditLog, last-super-admin, and append-only tests in `tests/integration/db/identity-audit-schema.test.ts`
-- [ ] T037 [P] [US6] Write full permission matrix, IDOR, session revocation/rotation, self-escalation, and last-super-admin integration tests in `tests/integration/auth/authorization.test.ts`
-- [ ] T038 [P] [US6] Write audit mutation denial, field redaction, hash verification, view/export self-audit, and concurrent-write tests in `tests/integration/audit/audit-log.test.ts`
-- [ ] T039 [US6] Define identity, auth-adapter, RBAC, and AuditLog models in `prisma/schema.prisma`
-- [ ] T040 [US6] Add case-insensitive identity indexes, active-grant/final-super-admin safeguards, append-only audit trigger, and restricted DB grants in `prisma/migrations/001_identity_audit/migration.sql`
-- [ ] T041 [US6] Configure maintained authentication with database sessions, secure cookies, rotation, verification, recovery, admin TTL, and revocation in `src/server/auth/config.ts` and `src/app/api/auth/[...nextauth]/route.ts`
-- [ ] T042 [US6] Implement server-only `requireUser`, `requirePermission`, `requireOwnership`, `requireRecentAuthentication`, and minimal DTO projection in `src/modules/authorization/`
-- [ ] T043 [US6] Implement append-only redacted audit writer/query/hash verification and separate view/export audit events in `src/modules/audit/`
-- [ ] T044 [US6] Implement role/grant commands with self-escalation, final-super-admin, concurrent-change, session-revocation, and audit controls in `src/modules/authorization/admin-service.ts`
-- [ ] T045 [US6] Implement root Next.js 16 `proxy.ts` for optimistic auth redirects and security headers while retaining DAL enforcement in `src/proxy.ts`
-- [ ] T046 [US6] Establish reusable authorization/audit integration guards and architecture tests that every later admin action and handler must use in `src/app/(admin)/`, `src/app/api/admin/`, and `tests/architecture/admin-security-boundaries.test.ts`
-- [ ] T047 [US6] Add Playwright authentication, permission matrix, IDOR, step-up, role change, audit immutability, and keyboard coverage in `tests/e2e/security/admin-access.spec.ts`
+- [X] T031 [P] [US6] Write login, recovery, generic-error, session-expiry, step-up, and responsive auth-form tests in `tests/component/auth/auth-flows.test.tsx`
+- [X] T032 [P] [US6] Write permission-aware admin navigation and forbidden/not-found state tests in `tests/component/admin/authorization-ui.test.tsx`
+- [X] T033 [P] [US6] Write searchable audit table, detail diff, redaction, and export-access tests in `tests/component/admin/audit-log.test.tsx`
+- [X] T034 [US6] Build customer/admin login, registration, verification, recovery, and step-up pages in `src/app/(auth)/`
+- [X] T035 [US6] Build fixture-backed role/permission management and protected audit viewer in `src/app/(admin)/admin/settings/roles/page.tsx`, `src/app/(admin)/admin/settings/permissions/page.tsx`, and `src/app/(admin)/admin/audit/page.tsx`
+- [X] T036 [P] [US6] Write PostgreSQL User, Account, Session, token, Role, Permission, grants, AuditLog, last-super-admin, and append-only tests in `tests/integration/db/identity-audit-schema.test.ts`
+- [X] T037 [P] [US6] Write full permission matrix, IDOR, session revocation/rotation, self-escalation, and last-super-admin integration tests in `tests/integration/auth/authorization.test.ts`
+- [X] T038 [P] [US6] Write audit mutation denial, field redaction, hash verification, view/export self-audit, and concurrent-write tests in `tests/integration/audit/audit-log.test.ts`
+- [X] T039 [US6] Define identity, auth-adapter, RBAC, and AuditLog models in `prisma/schema.prisma`
+- [X] T040 [US6] Add case-insensitive identity indexes, active-grant/final-super-admin safeguards, append-only audit trigger, and restricted DB grants in `prisma/migrations/001_identity_audit/migration.sql`
+- [X] T041 [US6] Configure maintained authentication with database sessions, secure cookies, rotation, verification, recovery, admin TTL, and revocation in `src/server/auth/config.ts` and `src/app/api/auth/[...nextauth]/route.ts`
+- [X] T042 [US6] Implement server-only `requireUser`, `requirePermission`, `requireOwnership`, `requireRecentAuthentication`, and minimal DTO projection in `src/modules/authorization/`
+- [X] T043 [US6] Implement append-only redacted audit writer/query/hash verification and separate view/export audit events in `src/modules/audit/`
+- [X] T044 [US6] Implement role/grant commands with self-escalation, final-super-admin, concurrent-change, session-revocation, and audit controls in `src/modules/authorization/admin-service.ts`
+- [X] T045 [US6] Implement root Next.js 16 `proxy.ts` for optimistic auth redirects and security headers while retaining DAL enforcement in `src/proxy.ts`
+- [X] T046 [US6] Establish reusable authorization/audit integration guards and architecture tests that every later admin action and handler must use in `src/app/(admin)/`, `src/app/api/admin/`, and `tests/architecture/admin-security-boundaries.test.ts`
+- [X] T047 [US6] Add Playwright authentication, permission matrix, IDOR, step-up, role change, audit immutability, and keyboard coverage in `tests/e2e/security/admin-access.spec.ts`
 
 **Checkpoint**: No administrative feature relies on hidden UI or `proxy.ts` as its authorization boundary.
 
