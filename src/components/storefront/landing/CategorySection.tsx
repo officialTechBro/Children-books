@@ -17,7 +17,11 @@ export function CategorySection() {
           <AppLink
             data-reveal
             key={label}
-            href={`/products?category=${encodeURIComponent(label)}`}
+            href={
+              label === "Animals"
+                ? "/products?category=Flash%20Cards"
+                : `/categories/${label.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-")}`
+            }
             className="group min-h-11 cursor-pointer no-underline"
           >
             <Card className="h-full overflow-hidden border border-[#eef1f5] bg-white p-2 shadow-[0_8px_24px_rgba(30,41,59,.06)] transition-[transform,box-shadow] duration-200 group-hover:-translate-y-1 group-hover:shadow-[0_14px_30px_rgba(30,41,59,.11)] sm:p-2.5">

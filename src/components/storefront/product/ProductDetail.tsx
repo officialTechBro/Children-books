@@ -6,6 +6,7 @@ import type { ShopProduct } from "@/types/shop";
 import { getProductStory } from "./product-details";
 import { ProductAssurances } from "./ProductAssurances";
 import { ProductGallery } from "./ProductGallery";
+import { ProductLearningDetails } from "./ProductLearningDetails";
 import { ProductPurchasePanel } from "./ProductPurchasePanel";
 import { RelatedProducts } from "./RelatedProducts";
 
@@ -55,6 +56,7 @@ export function ProductDetail({ gallery, product, relatedProducts }: ProductDeta
         <div className="mt-8 sm:mt-10">
           <ProductAssurances />
         </div>
+        <ProductLearningDetails product={product} />
         <RelatedProducts products={relatedProducts} />
       </div>
     </div>

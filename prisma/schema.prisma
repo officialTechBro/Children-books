@@ -12,6 +12,17 @@ enum AuditResult {
   FAILED
 }
 
+enum PublicationStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ProductMediaType {
+  IMAGE
+  VIDEO
+}
+
 model User {
   id                String    @id @default(uuid()) @db.Uuid
   name              String?
@@ -173,4 +184,169 @@ model AuditLog {
   @@index([entityType, entityId, occurredAt(sort: Desc)])
   @@index([action, result, occurredAt(sort: Desc)])
   @@map("audit_logs")
+}
+
+model Product {
+  id                   String                   @id @default(uuid()) @db.Uuid
+  sku                  String                   @unique
+  slug                 String                   @unique
+  name                 String
+  description          String
+  benefit              String
+  safetyInformation    String
+  priceMinor           Int
+  compareAtPriceMinor  Int?
+  currency             String                   @default("NGN") @db.Char(3)
+  stockQuantity        Int                      @default(0)
+  lowStockThreshold    Int                      @default(5)
+  publicationStatus    PublicationStatus        @default(DRAFT)
+  publishedAt          DateTime?                @db.Timestamptz(6)
+  archivedAt           DateTime?                @db.Timestamptz(6)
+  deletedAt            DateTime?                @db.Timestamptz(6)
+  seoTitle             String?
+  seoDescription       String?
+  createdAt            DateTime                 @default(now()) @db.Timestamptz(6)
+  updatedAt            DateTime                 @updatedAt @db.Timestamptz(6)
+  version              Int                      @default(1)
+  categories           ProductCategory[]
+  ageGroups             ProductAgeGroup[]
+  learningObjectives   ProductLearningObjective[]
+  media                 ProductMedia[]
+  homepagePlacements    HomepagePlacement[]
+
+  @@index([publicationStatus, publishedAt(sort: Desc), id])
+  @@index([priceMinor, id])
+  @@map("products")
+}
+
+model Category {
+  id          String            @id @default(uuid()) @db.Uuid
+  slug        String            @unique
+  name        String
+  description String
+  imageUrl    String?
+  sortOrder   Int               @default(0)
+  deletedAt   DateTime?         @db.Timestamptz(6)
+  createdAt   DateTime          @default(now()) @db.Timestamptz(6)
+  updatedAt   DateTime          @updatedAt @db.Timestamptz(6)
+  products    ProductCategory[]
+
+  @@index([sortOrder, name])
+  @@map("categories")
+}
+
+model ProductCategory {
+  productId  String   @db.Uuid
+  categoryId String   @db.Uuid
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@id([productId, categoryId])
+  @@index([categoryId, productId])
+  @@map("product_categories")
+}
+
+model AgeGroup {
+  id          String            @id @default(uuid()) @db.Uuid
+  slug        String            @unique
+  label       String
+  minimumAge  Int
+  maximumAge  Int
+  sortOrder   Int               @default(0)
+  products    ProductAgeGroup[]
+
+  @@index([sortOrder])
+  @@map("age_groups")
+}
+
+model ProductAgeGroup {
+  productId String   @db.Uuid
+  ageGroupId String  @db.Uuid
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  ageGroup  AgeGroup @relation(fields: [ageGroupId], references: [id], onDelete: Restrict)
+
+  @@id([productId, ageGroupId])
+  @@index([ageGroupId, productId])
+  @@map("product_age_groups")
+}
+
+model LearningObjective {
+  id          String                     @id @default(uuid()) @db.Uuid
+  slug        String                     @unique
+  name        String
+  description String
+  products    ProductLearningObjective[]
+
+  @@map("learning_objectives")
+}
+
+model ProductLearningObjective {
+  productId          String            @db.Uuid
+  learningObjectiveId String           @db.Uuid
+  product            Product           @relation(fields: [productId], references: [id], onDelete: Cascade)
+  learningObjective  LearningObjective @relation(fields: [learningObjectiveId], references: [id], onDelete: Restrict)
+
+  @@id([productId, learningObjectiveId])
+  @@index([learningObjectiveId, productId])
+  @@map("product_learning_objectives")
+}
+
+model ProductMedia {
+  id           String           @id @default(uuid()) @db.Uuid
+  productId    String           @db.Uuid
+  type         ProductMediaType
+  url          String
+  altText      String
+  transcript   String?
+  sortOrder    Int
+  width        Int?
+  height       Int?
+  durationMs   Int?
+  createdAt    DateTime         @default(now()) @db.Timestamptz(6)
+  deletedAt    DateTime?        @db.Timestamptz(6)
+  product      Product          @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, sortOrder])
+  @@index([productId, deletedAt, sortOrder])
+  @@map("product_media")
+}
+
+model ContentPage {
+  id          String            @id @default(uuid()) @db.Uuid
+  slug        String            @unique
+  title       String
+  status      PublicationStatus @default(DRAFT)
+  publishedAt DateTime?         @db.Timestamptz(6)
+  createdAt   DateTime          @default(now()) @db.Timestamptz(6)
+  updatedAt   DateTime          @updatedAt @db.Timestamptz(6)
+  revisions   ContentRevision[]
+
+  @@index([status, publishedAt])
+  @@map("content_pages")
+}
+
+model ContentRevision {
+  id          String      @id @default(uuid()) @db.Uuid
+  contentPageId String    @db.Uuid
+  version     Int
+  content     Json
+  createdAt   DateTime    @default(now()) @db.Timestamptz(6)
+  contentPage ContentPage @relation(fields: [contentPageId], references: [id], onDelete: Cascade)
+
+  @@unique([contentPageId, version])
+  @@map("content_revisions")
+}
+
+model HomepagePlacement {
+  id        String   @id @default(uuid()) @db.Uuid
+  productId String   @db.Uuid
+  section   String
+  sortOrder Int
+  startsAt  DateTime? @db.Timestamptz(6)
+  endsAt    DateTime? @db.Timestamptz(6)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([section, sortOrder])
+  @@index([section, startsAt, endsAt])
+  @@map("homepage_placements")
 }

@@ -20,6 +20,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.APP_URL ?? "http://localhost:3000"),
   title: "ChildrenBooks",
   description: "Purposeful books, toys, and learning resources for curious young minds.",
 };

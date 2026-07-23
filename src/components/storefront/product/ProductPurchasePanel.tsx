@@ -134,7 +134,9 @@ export function ProductPurchasePanel({
         </Button>
       </div>
       <p className="mt-3 text-sm font-semibold text-[#297a48]" aria-live="polite">
-        In stock and ready to dispatch
+        {product.stock > 0
+          ? `${product.stock} in stock and ready to dispatch`
+          : "Currently out of stock"}
       </p>
     </div>
   );

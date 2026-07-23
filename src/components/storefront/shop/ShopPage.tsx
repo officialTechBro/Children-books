@@ -1,14 +1,18 @@
 "use client";
 
 import { ChevronRight, School } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import { AppLink } from "@/components/navigation/AppLink";
+import { ActiveCatalogueFilters } from "@/components/storefront/catalogue/ActiveCatalogueFilters";
+import { CataloguePagination } from "@/components/storefront/catalogue/CataloguePagination";
+import { MobileCatalogueFilters } from "@/components/storefront/catalogue/MobileCatalogueFilters";
 import { Badge } from "@/components/ui/badge";
 import type { ShopSort } from "@/types/shop";
 
 import { ProductGrid } from "./ProductGrid";
-import { SHOP_AGES, SHOP_CATEGORIES, SHOP_PRODUCTS } from "./shop-data";
+import { SHOP_AGES, SHOP_CATEGORIES } from "./shop-data";
 import { ShopEmptyState } from "./ShopEmptyState";
 import { ShopSidebar } from "./ShopSidebar";
 import { ShopToolbar } from "./ShopToolbar";
@@ -16,9 +20,15 @@ import { ShopToolbar } from "./ShopToolbar";
 interface ShopPageProps {
   initialAge?: string;
   initialCategory?: string;
+  initialObjective?: string;
+  initialPage?: number;
   initialQuery?: string;
+  initialSort?: ShopSort;
   schoolAudience?: boolean;
+  products: readonly import("@/types/shop").ShopProduct[];
 }
+
+const PAGE_SIZE = 8;
 
 function getInitialCategory(value = "All"): string {
   return SHOP_CATEGORIES.includes(value) ? value : "All";
@@ -32,25 +42,41 @@ function getInitialAge(value = "All ages"): string {
 export function ShopPage({
   initialAge,
   initialCategory,
+  initialObjective = "",
+  initialPage = 1,
   initialQuery = "",
+  initialSort = "featured",
   schoolAudience = false,
+  products: catalogueProducts,
 }: ShopPageProps) {
+  const pathname = usePathname();
+  const router = useRouter();
   const [category, setCategory] = useState(() => getInitialCategory(initialCategory));
   const [age, setAge] = useState(() => getInitialAge(initialAge));
-  const [sort, setSort] = useState<ShopSort>("featured");
+  const [objective, setObjective] = useState(initialObjective);
+  const [sort, setSort] = useState<ShopSort>(initialSort);
+  const [page, setPage] = useState(Math.max(1, initialPage));
 
-  const products = useMemo(() => {
+  const filteredProducts = useMemo(() => {
     const query = initialQuery.trim().toLowerCase();
-    const matching = SHOP_PRODUCTS.filter((product) => {
+    const matching = catalogueProducts.filter((product) => {
       const categoryMatches = category === "All" || product.category === category;
       const ageMatches = age === "All ages" || product.age === age;
+      const objectiveMatches =
+        !objective ||
+        product.learningObjectives.some((item) =>
+          item.toLowerCase().includes(objective.toLowerCase()),
+        );
       const queryMatches =
         !query ||
-        [product.name, product.category, product.benefit].some((value) =>
-          value.toLowerCase().includes(query),
-        );
-
-      return categoryMatches && ageMatches && queryMatches;
+        [
+          product.name,
+          product.sku,
+          product.category,
+          product.benefit,
+          ...product.learningObjectives,
+        ].some((value) => value.toLowerCase().includes(query));
+      return categoryMatches && ageMatches && objectiveMatches && queryMatches;
     });
 
     return [...matching].sort((first, second) => {
@@ -59,12 +85,75 @@ export function ShopPage({
       if (sort === "rating") return second.rating - first.rating;
       return Number(Boolean(second.tag)) - Number(Boolean(first.tag));
     });
-  }, [age, category, initialQuery, sort]);
+  }, [age, catalogueProducts, category, initialQuery, objective, sort]);
+
+  const pageCount = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
+  const safePage = Math.min(page, pageCount);
+  const products = filteredProducts.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+
+  function updateUrl(next: {
+    age?: string;
+    category?: string;
+    objective?: string;
+    page?: number;
+    sort?: ShopSort;
+  }): void {
+    const params = new URLSearchParams();
+    const nextCategory = next.category ?? category;
+    const nextAge = next.age ?? age;
+    const nextObjective = next.objective ?? objective;
+    const nextSort = next.sort ?? sort;
+    const nextPage = next.page ?? page;
+    if (initialQuery) params.set("q", initialQuery);
+    if (nextCategory !== "All") params.set("category", nextCategory);
+    if (nextAge !== "All ages") params.set("age", nextAge);
+    if (nextObjective) params.set("objective", nextObjective);
+    if (nextSort !== "featured") params.set("sort", nextSort);
+    if (nextPage > 1) params.set("page", String(nextPage));
+    if (schoolAudience) params.set("audience", "schools");
+    router.replace(`${pathname}${params.size > 0 ? `?${params.toString()}` : ""}`, {
+      scroll: false,
+    });
+  }
+
+  function changeCategory(value: string): void {
+    setCategory(value);
+    setPage(1);
+    updateUrl({ category: value, page: 1 });
+  }
+
+  function changeAge(value: string): void {
+    setAge(value);
+    setPage(1);
+    updateUrl({ age: value, page: 1 });
+  }
+
+  function changeObjective(value: string): void {
+    setObjective(value);
+    setPage(1);
+    updateUrl({ objective: value, page: 1 });
+  }
+
+  function changeSort(value: ShopSort): void {
+    setSort(value);
+    setPage(1);
+    updateUrl({ sort: value, page: 1 });
+  }
+
+  function changePage(value: number): void {
+    const nextPage = Math.min(Math.max(value, 1), pageCount);
+    setPage(nextPage);
+    updateUrl({ page: nextPage });
+    document.getElementById("product-results-heading")?.focus();
+  }
 
   function resetFilters(): void {
     setCategory("All");
     setAge("All ages");
+    setObjective("");
     setSort("featured");
+    setPage(1);
+    router.replace(pathname, { scroll: false });
   }
 
   const heading = initialQuery
@@ -74,6 +163,15 @@ export function ShopPage({
       : age !== "All ages"
         ? `Learning for ages ${age.replace(" Years", "")}`
         : "All Products";
+
+  const filters = (
+    <ShopSidebar
+      category={category}
+      objective={objective}
+      onCategoryChange={changeCategory}
+      onObjectiveChange={changeObjective}
+    />
+  );
 
   return (
     <div className="bg-[#f8fafc] pb-20">
@@ -99,8 +197,8 @@ export function ShopPage({
                 minds.
               </p>
             </div>
-            <p className="text-sm font-bold text-[#64748b]" aria-live="polite">
-              {products.length} {products.length === 1 ? "product" : "products"}
+            <p className="text-sm font-bold text-[#64748b]" aria-live="polite" role="status">
+              {filteredProducts.length} {filteredProducts.length === 1 ? "product" : "products"}
             </p>
           </div>
         </div>
@@ -120,17 +218,40 @@ export function ShopPage({
             </div>
           </div>
         )}
+        <MobileCatalogueFilters>{filters}</MobileCatalogueFilters>
         <div className="grid gap-6 lg:grid-cols-[15.5rem_minmax(0,1fr)] lg:items-start">
-          <ShopSidebar category={category} onCategoryChange={setCategory} />
+          <div className="hidden lg:block">{filters}</div>
           <section aria-labelledby="product-results-heading" className="min-w-0">
-            <h2 id="product-results-heading" className="sr-only">
+            <h2 id="product-results-heading" tabIndex={-1} className="sr-only">
               Product results
             </h2>
             <div id="age-filters" className="scroll-mt-32">
-              <ShopToolbar age={age} sort={sort} onAgeChange={setAge} onSortChange={setSort} />
+              <ShopToolbar
+                age={age}
+                sort={sort}
+                onAgeChange={changeAge}
+                onSortChange={changeSort}
+              />
             </div>
+            <ActiveCatalogueFilters
+              age={age}
+              category={category}
+              objective={objective}
+              query={initialQuery}
+              onClearAge={() => changeAge("All ages")}
+              onClearCategory={() => changeCategory("All")}
+              onClearObjective={() => changeObjective("")}
+              onClearAll={resetFilters}
+            />
             {products.length > 0 ? (
-              <ProductGrid products={products} />
+              <>
+                <ProductGrid products={products} />
+                <CataloguePagination
+                  page={safePage}
+                  pageCount={pageCount}
+                  onPageChange={changePage}
+                />
+              </>
             ) : (
               <ShopEmptyState onReset={resetFilters} />
             )}

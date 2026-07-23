@@ -31,7 +31,7 @@ export function ProductCard({ product }: { product: ShopProduct }) {
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-[#f8fbff] to-[#eaf0ff]">
         <AppLink
-          href={`/products/${product.id}`}
+          href={`/products/${product.slug}`}
           className="relative block h-full w-full rounded-none no-underline"
           aria-label={`View ${product.name}`}
         >
@@ -68,7 +68,7 @@ export function ProductCard({ product }: { product: ShopProduct }) {
           <span>({product.reviews})</span>
         </div>
         <AppLink
-          href={`/products/${product.id}`}
+          href={`/products/${product.slug}`}
           className="mt-2 block font-heading text-lg font-semibold leading-6 text-[#1e293b] no-underline transition-colors hover:text-[#4f7df3]"
         >
           {product.name}

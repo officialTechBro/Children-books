@@ -104,29 +104,29 @@ objective, understand its benefits/safety, view media, and add it to the fixture
 
 ### Frontend Tests and Interface
 
-- [ ] T048 [P] [US1] Write landing, category, catalogue loading/empty/error, and responsive layout tests in `tests/component/storefront/discovery-pages.test.tsx`
-- [ ] T049 [P] [US1] Write search/filter/sort URL-state, keyboard, announcement, and clear-criteria tests in `tests/component/storefront/product-filters.test.tsx`
-- [ ] T050 [P] [US1] Write product gallery, pricing, stock, age, learning, safety, media alternative, and related-product tests in `tests/component/storefront/product-detail.test.tsx`
-- [ ] T051 [US1] Build the fixture-backed conversion-focused landing page with governed content sections and all UI states in `src/app/(store)/page.tsx`
-- [ ] T052 [US1] Build fixture-backed catalogue results, active filters, sorting, pagination, mobile filter drawer, and no-result recovery in `src/app/(store)/products/page.tsx` and `src/components/storefront/catalogue/`
-- [ ] T053 [US1] Build fixture-backed category landing and product-grid views in `src/app/(store)/categories/[slug]/page.tsx`
-- [ ] T054 [US1] Build fixture-backed product detail, media gallery, benefits, safety, specifications, availability, delivery guidance, and related products in `src/app/(store)/products/[slug]/page.tsx`
+- [X] T048 [P] [US1] Write landing, category, catalogue loading/empty/error, and responsive layout tests in `tests/component/storefront/discovery-pages.test.tsx`
+- [X] T049 [P] [US1] Write search/filter/sort URL-state, keyboard, announcement, and clear-criteria tests in `tests/component/storefront/product-filters.test.tsx`
+- [X] T050 [P] [US1] Write product gallery, pricing, stock, age, learning, safety, media alternative, and related-product tests in `tests/component/storefront/product-detail.test.tsx`
+- [X] T051 [US1] Build the fixture-backed conversion-focused landing page with governed content sections and all UI states in `src/app/(store)/page.tsx`
+- [X] T052 [US1] Build fixture-backed catalogue results, active filters, sorting, pagination, mobile filter drawer, and no-result recovery in `src/app/(store)/products/page.tsx` and `src/components/storefront/catalogue/`
+- [X] T053 [US1] Build fixture-backed category landing and product-grid views in `src/app/(store)/categories/[slug]/page.tsx`
+- [X] T054 [US1] Build fixture-backed product detail, media gallery, benefits, safety, specifications, availability, delivery guidance, and related products in `src/app/(store)/products/[slug]/page.tsx`
 
 ### Domain, Data, and Integration Tests
 
-- [ ] T055 [P] [US1] Write PostgreSQL migration tests for product, category, age-group, objective, media, content, price, lifecycle, and search constraints in `tests/integration/db/catalogue-schema.test.ts`
-- [ ] T056 [P] [US1] Write catalogue query tests for published isolation, full-text/trigram search, filters, sorting, keyset pagination, and relevance in `tests/integration/catalogue/catalogue-query.test.ts`
-- [ ] T057 [P] [US1] Write cache-tag invalidation and unpublished/noindex isolation tests in `tests/integration/catalogue/catalogue-cache.test.ts`
-- [ ] T058 [US1] Define Product, Category, ProductCategory, AgeGroup, LearningObjective, join, ProductMedia, ContentPage, ContentRevision, and HomepagePlacement models in `prisma/schema.prisma`
-- [ ] T059 [US1] Add catalogue checks, partial/expression indexes, search vector, GIN/trigram indexes, and lifecycle constraints in `prisma/migrations/002_catalogue_foundation/migration.sql`
-- [ ] T060 [US1] Implement server-only catalogue schemas, DTO mapping, repository search/filter/pagination, and publication queries in `src/modules/catalogue/`
-- [ ] T061 [US1] Implement versioned content queries and governed landing-page composition in `src/modules/content/`
-- [ ] T062 [US1] Implement explicit public cache profiles/tags and catalogue/content invalidation helpers in `src/server/cache/catalogue.ts`
-- [ ] T063 [US1] Replace discovery fixtures with Server Component catalogue/content services and Suspense boundaries in `src/app/(store)/page.tsx`, `src/app/(store)/products/page.tsx`, `src/app/(store)/categories/[slug]/page.tsx`, and `src/app/(store)/products/[slug]/page.tsx`
-- [ ] T064 [P] [US1] Implement Server Component metadata, canonical URLs, Open Graph data, and sanitized Product/Offer/Breadcrumb JSON-LD in `src/modules/catalogue/seo.ts`
-- [ ] T065 [P] [US1] Implement public `sitemap.ts`, `robots.ts`, and manifest rules including private/draft exclusions in `src/app/sitemap.ts`, `src/app/robots.ts`, and `src/app/manifest.ts`
-- [ ] T066 [US1] Add Playwright mobile discovery, filtering, product-understanding, unpublished isolation, keyboard, and screen-reader smoke coverage in `tests/e2e/storefront/discovery.spec.ts`
-- [ ] T067 [US1] Validate discovery CWV, image sizing/lazy loading, structured data, and search p95 budgets in `tests/performance/storefront-discovery.test.ts`
+- [X] T055 [P] [US1] Write PostgreSQL migration tests for product, category, age-group, objective, media, content, price, lifecycle, and search constraints in `tests/integration/db/catalogue-schema.test.ts`
+- [X] T056 [P] [US1] Write catalogue query tests for published isolation, full-text/trigram search, filters, sorting, keyset pagination, and relevance in `tests/integration/catalogue/catalogue-query.test.ts`
+- [X] T057 [P] [US1] Write cache-tag invalidation and unpublished/noindex isolation tests in `tests/integration/catalogue/catalogue-cache.test.ts`
+- [X] T058 [US1] Define Product, Category, ProductCategory, AgeGroup, LearningObjective, join, ProductMedia, ContentPage, ContentRevision, and HomepagePlacement models in `prisma/schema.prisma`
+- [X] T059 [US1] Add catalogue checks, partial/expression indexes, search vector, GIN/trigram indexes, and lifecycle constraints in `prisma/migrations/002_catalogue_foundation/migration.sql`
+- [X] T060 [US1] Implement server-only catalogue schemas, DTO mapping, repository search/filter/pagination, and publication queries in `src/modules/catalogue/`
+- [X] T061 [US1] Implement versioned content queries and governed landing-page composition in `src/modules/content/`
+- [X] T062 [US1] Implement explicit public cache profiles/tags and catalogue/content invalidation helpers in `src/server/cache/catalogue.ts`
+- [X] T063 [US1] Replace discovery fixtures with Server Component catalogue/content services and Suspense boundaries in `src/app/(store)/page.tsx`, `src/app/(store)/products/page.tsx`, `src/app/(store)/categories/[slug]/page.tsx`, and `src/app/(store)/products/[slug]/page.tsx`
+- [X] T064 [P] [US1] Implement Server Component metadata, canonical URLs, Open Graph data, and sanitized Product/Offer/Breadcrumb JSON-LD in `src/modules/catalogue/seo.ts`
+- [X] T065 [P] [US1] Implement public `sitemap.ts`, `robots.ts`, and manifest rules including private/draft exclusions in `src/app/sitemap.ts`, `src/app/robots.ts`, and `src/app/manifest.ts`
+- [X] T066 [US1] Add Playwright mobile discovery, filtering, product-understanding, unpublished isolation, keyboard, and screen-reader smoke coverage in `tests/e2e/storefront/discovery.spec.ts`
+- [X] T067 [US1] Validate discovery CWV, image sizing/lazy loading, structured data, and search p95 budgets in `tests/performance/storefront-discovery.test.ts`
 
 **Checkpoint**: US1 is independently usable and constitutes the frontend-first browsing MVP.
 

@@ -21,7 +21,7 @@ export function CartItem({ line, onRemove, onUpdate }: CartItemProps) {
     <Card data-cart-item className="border-[#eef1f5] bg-white shadow-none">
       <CardContent className="grid grid-cols-[5rem_minmax(0,1fr)] gap-4 p-4 sm:grid-cols-[6rem_minmax(0,1fr)_auto_auto] sm:items-center">
         <AppLink
-          href={`/products/${product.id}`}
+          href={`/products/${product.slug}`}
           aria-label={`View ${product.name}`}
           className="relative block aspect-square overflow-hidden rounded-xl bg-[#eaf0ff] no-underline"
         >
@@ -35,7 +35,7 @@ export function CartItem({ line, onRemove, onUpdate }: CartItemProps) {
         </AppLink>
         <div className="min-w-0">
           <AppLink
-            href={`/products/${product.id}`}
+            href={`/products/${product.slug}`}
             className="font-heading font-semibold text-[#1e293b] no-underline hover:text-[#4f7df3]"
           >
             {product.name}

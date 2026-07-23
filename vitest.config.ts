@@ -42,6 +42,7 @@ export default defineConfig({
             "tests/integration/**/*.test.ts",
             "tests/contract/**/*.test.ts",
             "tests/architecture/**/*.test.ts",
+            "tests/performance/**/*.test.ts",
           ],
         },
       },
