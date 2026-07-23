@@ -99,7 +99,7 @@ export function AdminShell({
     <div className="min-h-dvh bg-background">
       <aside className="fixed inset-y-0 left-0 hidden w-64 border-r bg-surface p-5 lg:block">
         <AppLink href="/admin" className="mb-8 block text-lg font-bold no-underline">
-          Little Minds Admin
+          ChildrenBooks Admin
         </AppLink>
         <AdminNavigation permissions={permissions} />
       </aside>

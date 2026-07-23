@@ -16,15 +16,27 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 14_400,
-    remotePatterns: cloudinaryCloudName
-      ? [
-          {
-            protocol: "https",
-            hostname: "res.cloudinary.com",
-            pathname: `/${cloudinaryCloudName}/**`,
-          },
-        ]
-      : [],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "unsplash.com",
+        pathname: "/photos/**/download",
+      },
+      ...(cloudinaryCloudName
+        ? [
+            {
+              protocol: "https" as const,
+              hostname: "res.cloudinary.com",
+              pathname: `/${cloudinaryCloudName}/**`,
+            },
+          ]
+        : []),
+    ],
   },
 };
 

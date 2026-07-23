@@ -6,12 +6,12 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  color-scheme: dark light;
+  color-scheme: light;
   --surface: oklch(21% 0.025 255);
   --surface-strong: oklch(27% 0.03 255);
   --muted: oklch(0.97 0 0);
   --border: oklch(0.922 0 0);
-  --primary: #4f46e5;
+  --primary: #4f7df3;
   --primary-foreground: #ffffff;
   --danger: oklch(67% 0.2 25);
   --card: oklch(1 0 0);
@@ -27,8 +27,8 @@
   --destructive-foreground: oklch(98% 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
-  --background: #ffffff;
-  --foreground: #1e1b4b;
+  --background: #fafbfc;
+  --foreground: #1e293b;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -96,18 +96,18 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --background: oklch(98% 0.008 90);
-    --foreground: oklch(22% 0.025 255);
-    --surface: oklch(100% 0 0);
-    --surface-strong: oklch(95% 0.012 90);
-    --muted: oklch(48% 0.025 255);
-    --border: oklch(86% 0.018 90);
-    --primary: oklch(56% 0.16 145);
-    --primary-foreground: oklch(99% 0 0);
-    --danger: oklch(55% 0.2 25);
-  }
+:root {
+  --muted: #f1f4f8;
+  --muted-foreground: #64748b;
+  --border: #eef1f5;
+  --card: #ffffff;
+  --card-foreground: #1e293b;
+  --secondary: #eaf0ff;
+  --secondary-foreground: #1e293b;
+  --accent: #ffd54a;
+  --accent-foreground: #1e293b;
+  --ring: #4f7df3;
+  --radius: 1rem;
 }
 
 * {
@@ -139,8 +139,12 @@ textarea {
 }
 
 .container-shell {
-  width: min(100% - 2rem, var(--content-lg));
+  width: min(100% - 2rem, 82rem);
   margin-inline: auto;
+}
+
+.text-balance {
+  text-wrap: balance;
 }
 
 .sr-only-focusable:not(:focus) {
